@@ -185,7 +185,7 @@ async function loadUserProfileData() {
                     waist: data.waist || 80,
                     hips: data.hips || 98,
                     inseam: data.inseam || 81,
-                    last_item: data.last_item || 'Architectural Wool Blazer'
+                    last_item: data.last_item || 'Black FF Set'
                 };
             }
         } catch (err) {
