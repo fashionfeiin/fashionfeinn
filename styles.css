@@ -52,6 +52,12 @@ body {
     align-items: center;
 }
 
+.nav-left {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
 /* Hamburger + FF logo pinned to the far left edge of the header */
 .navbar .brand-group {
     position: absolute;
@@ -64,7 +70,8 @@ body {
     z-index: 910;
 }
 
-.navbar .nav-links {
+.navbar .nav-links,
+.navbar .nav-center-links {
     grid-column: 2;
 }
 
@@ -96,6 +103,7 @@ body {
 
 .nav-actions {
     display: flex;
+    align-items: center;
     gap: 1rem;
 }
 
@@ -108,6 +116,7 @@ body {
     cursor: pointer;
     transition: background var(--transition-fast);
 }
+
 .cart-drawer {
     position: fixed;
     top: 0;
@@ -126,6 +135,7 @@ body {
 .cart-drawer.open {
     right: 0; /* Slides into view when clicked */
 } 
+
 .cart-btn {
     background: var(--text-main);
     color: white;
@@ -136,8 +146,25 @@ body {
     background: #333;
 }
 
+.btn-primary {
+    background: var(--text-main);
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: var(--radius-sm);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    transition: background var(--transition-fast);
+}
+
+.btn-primary:hover {
+    background: #333;
+}
+
 /* Hero Section */
-.hero-section {
+.hero-section,
+.collection-hero {
     padding: 5rem 2rem;
     text-align: center;
     background: linear-gradient(180deg, #FFFFFF 0%, #F5F5F7 100%);
@@ -157,17 +184,20 @@ body {
     font-weight: 700;
 }
 
-.hero-content h1 {
+.hero-content h1,
+.collection-hero h1 {
     font-family: var(--font-heading);
     font-size: 3rem;
     margin: 1rem 0;
     line-height: 1.2;
 }
 
-.hero-content p {
+.hero-content p,
+.collection-hero p {
     color: var(--text-muted);
     font-size: 1.1rem;
-    margin-bottom: 2rem;
+    max-width: 700px;
+    margin: 0 auto 2rem;
 }
 
 .cta-btn {
@@ -271,6 +301,12 @@ body {
 }
 
 /* Studio & Interactive Avatar */
+.visualizer-wrapper {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 0 24px;
+}
+
 .studio-container {
     background: var(--bg-surface);
     border: 1px solid var(--border-color);
@@ -284,6 +320,52 @@ body {
     color: var(--text-muted);
 }
 
+/* Garment Selector Pills & Skin Tone Swatches */
+.garment-selector {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 16px;
+}
+
+.garment-pill {
+    padding: 8px 16px;
+    border: 1px solid #d1d5db;
+    border-radius: 999px;
+    background: #ffffff;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 500;
+    transition: all var(--transition-fast);
+}
+
+.garment-pill.active,
+.garment-pill:hover {
+    background: var(--text-main);
+    color: #ffffff;
+    border-color: var(--text-main);
+}
+
+.skin-tone-picker {
+    display: flex;
+    gap: 12px;
+    margin-top: 10px;
+}
+
+.tone-swatch {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 2px solid transparent;
+    cursor: pointer;
+    transition: transform var(--transition-fast), border-color var(--transition-fast);
+}
+
+.tone-swatch.active {
+    border-color: var(--text-main);
+    transform: scale(1.1);
+}
+
 /* Privacy Toggle Switch */
 .data-privacy-card {
     background: #F8FAFC;
@@ -291,6 +373,11 @@ body {
     border-radius: var(--radius-sm);
     padding: 1rem;
     margin: 1.5rem 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
 }
 
 .privacy-toggle-group {
@@ -336,7 +423,8 @@ input:checked + .slider:before { transform: translateX(22px); }
 .studio-workspace {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 1.5rem;
+    gap: 2rem;
+    margin-top: 24px;
 }
 
 .mannequin-viewport {
@@ -350,11 +438,26 @@ input:checked + .slider:before { transform: translateX(22px); }
     min-height: 380px;
 }
 
+.viewport-badges {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--text-muted);
+}
+
 .avatar-frame {
-    height: 250px;
+    width: 100%;
+    min-height: 380px;
     display: flex;
     align-items: center;
     justify-content: center;
+}
+
+#mannequin-svg {
+    width: 220px;
+    height: 380px;
 }
 
 .mannequin-graphic {
@@ -423,8 +526,23 @@ input:checked + .slider:before { transform: translateX(22px); }
     justify-content: space-between;
 }
 
+.control-section-title {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--text-main);
+    margin-bottom: 0.5rem;
+}
+
 .control-group {
     margin-bottom: 1rem;
+}
+
+.control-label-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.85rem;
+    margin-bottom: 0.25rem;
 }
 
 .control-group label {
@@ -759,12 +877,13 @@ input:checked + .slider:before { transform: translateX(22px); }
     }
     .navbar .nav-container {
         display: flex;
-        justify-content: flex-end;
+        justify-content: space-between;
     }
     .navbar .brand-group {
         left: 16px;
     }
-    .navbar .nav-links {
+    .navbar .nav-links,
+    .navbar .nav-center-links {
         display: none !important;
     }
 }
