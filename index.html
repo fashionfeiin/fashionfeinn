@@ -28,11 +28,33 @@
             </button>
         </nav>
     </aside> 
-       <div class="nav-actions">
-    <button id="openCartBtn" class="cart-trigger-btn cart-btn">   
-        Bag (<span id="cartCount">0</span>)
-    </button>  
-       </div>  
+      <header>
+    <div class="nav-container">
+        <div class="nav-left">
+            <button id="hamburgerBtn" class="hamburger-btn">...</button>
+            <a href="index.html" class="brand-logo">FF</a>
+        </div> 
+      </header> 
+        <header>
+    <div class="nav-container">
+        <div class="nav-left">
+            <button id="hamburgerBtn" class="hamburger-btn" aria-label="Open Navigation Menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <a href="index.html" class="brand-logo">FF</a>
+        </div>
+
+        <div class="nav-actions">
+            <button id="openCartBtn" class="cart-trigger-btn cart-btn">
+                Bag (<span id="cartCount">0</span>)
+            </button>
+            <a href="login.html" id="headerAuthBtn" class="btn-primary">SIGN IN</a>
+        </div>
+    </div>
+</header> 
+
     <!-- User Profile & Saved Measurements Modal -->
     <div id="profileModal" class="profile-modal">
         <div class="profile-modal-content">
