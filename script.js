@@ -58,10 +58,31 @@ function initNavigation() {
     document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
             closeDrawer();
-            profileModal?.classList.remove('active');
-        }
-    });
-}
+            profileModal?.classList.remove('active'); 
+            document.addEventListener('DOMContentLoaded', () => {
+    const openCartBtn = document.getElementById('openCartBtn');
+    const closeCartBtn = document.getElementById('closeCartBtn');
+    const cartDrawer = document.getElementById('cartDrawer');
+    const navOverlay = document.getElementById('navOverlay');
+
+    // Open the shopping bag drawer
+    if (openCartBtn && cartDrawer) {
+        openCartBtn.addEventListener('click', () => {
+            cartDrawer.classList.add('open');
+            if (navOverlay) navOverlay.classList.add('active');
+        });
+    }
+
+    // Close the shopping bag drawer
+    const closeBag = () => {
+        if (cartDrawer) cartDrawer.classList.remove('open');
+        if (navOverlay) navOverlay.classList.remove('active');
+    };
+
+    if (closeCartBtn) closeCartBtn.addEventListener('click', closeBag);
+    if (navOverlay) navOverlay.addEventListener('click', closeBag);        
+    });   
+} 
 
 // Attach real-time listeners to sliders if present on page
 function initMeasurementListeners() {
