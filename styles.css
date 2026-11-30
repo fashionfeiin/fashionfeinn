@@ -108,7 +108,24 @@ body {
     cursor: pointer;
     transition: background var(--transition-fast);
 }
+.cart-drawer {
+    position: fixed;
+    top: 0;
+    right: -400px; /* Hidden off-screen by default */
+    width: 360px;
+    max-width: 90vw;
+    height: 100vh;
+    background: #ffffff;
+    z-index: 1001;
+    transition: right 0.3s ease;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+}
 
+.cart-drawer.open {
+    right: 0; /* Slides into view when clicked */
+} 
 .cart-btn {
     background: var(--text-main);
     color: white;
