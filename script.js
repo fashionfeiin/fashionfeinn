@@ -248,5 +248,29 @@ document.getElementById('logoutBtn')?.addEventListener('click', async () => {
     }
     localStorage.removeItem('auraUserSession');
     document.getElementById('profileModal')?.classList.remove('active');
-    window.location.reload();
+    window.location.reload(); 
+    async function fetchApiData() {
+    const url = 'https://'rapidapi.com';
+    const options = {
+        method: 'GET',
+        headers: {
+            'X-RapidAPI-Key': '20f44a3fb9msh6cf3a1ec6a4442cp1d6decjsn7f7bbe0f490b',
+            'X-RapidAPI-Host': 'knit-pay-upi.p.rapidapi.com'
+        }
+    };
+
+    try {
+        const response = await fetch(url, options);
+        const result = await response.json();
+        console.log(result);
+        
+        // Display data on your webpage
+        // document.getElementById('outputElement').textContent = JSON.stringify(result);
+    } catch (error) {
+        console.error('API Error:', error);
+    }
+}
+
+// Call the function when needed or on page load
+document.addEventListener('DOMContentLoaded', fetchApiData);
 });
