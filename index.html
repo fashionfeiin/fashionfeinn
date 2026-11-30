@@ -6,29 +6,36 @@
     <title>FF | Precision Fit & Curated Fashion</title>
     <!-- Supabase JS CDN -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;1,400">
 </head>
 <body>
 
-<!-- 1. HEADER WITH HAMBURGER BUTTON & BAG BUTTON -->
-    <header>
-        <div class="nav-container" style="display: flex; justify-content: space-between; align-items: center; padding: 20px 40px; background: #fff; border-bottom: 1px solid #e0e0e0;">
-            <div style="display: flex; align-items: center; gap: 20px;">
+    <!-- 1. UNIFIED HEADER WITH HAMBURGER, BRAND, BAG, & SIGN IN -->
+    <header class="navbar">
+        <div class="nav-container">
+            <div class="nav-left">
                 <button id="hamburgerBtn" class="hamburger-btn" aria-label="Open Navigation Menu">
                     <span></span>
                     <span></span>
                     <span></span>
                 </button>
-                <a href="index.html" class="brand-logo" style="font-family: 'Playfair Display', serif; font-size: 24px; letter-spacing: 5px; text-decoration: none; color: #1a1a1a;">FF</a>
+                <a href="index.html" class="brand-logo">FF</a>
             </div>
 
-            <div class="nav-actions" style="display: flex; align-items: center; gap: 1rem;">
+            <nav class="nav-center-links" style="display: flex; gap: 2rem; align-items: center;">
+                <a href="index.html" style="text-decoration: none; color: #1a1a1a; font-weight: 600;">Home</a>
+                <a href="collection.html" style="text-decoration: none; color: #666;">Collection</a>
+            </nav>
+
+            <div class="nav-actions">
                 <button id="openCartBtn" class="cart-trigger-btn cart-btn">
                     Bag (<span id="cartCount">0</span>)
                 </button>
-                <a href="login.html" id="headerAuthBtn" class="btn-primary" style="background: #1a1a1a; color: #fff; padding: 10px 20px; text-decoration: none; border-radius: 4px; font-size: 13px; letter-spacing: 1px;">SIGN IN</a>
-            </div> 
+                <a href="login.html" id="headerAuthBtn" class="btn-primary">SIGN IN</a>
+            </div>
+        </div>
+    </header>
 
     <!-- 2. LEFT SLIDE-OUT HAMBURGER DRAWER -->
     <div id="navOverlay" class="drawer-overlay"></div>
@@ -40,7 +47,7 @@
 
         <nav class="drawer-links">
             <a href="index.html">Home</a>
-            <a href="#collection-section">Collection</a>
+            <a href="collection.html">Collection</a>
             <a href="#visualizer">Try on Visualizer</a>
             <hr style="border: 0; border-top: 1px solid #eee; margin: 10px 0;">
             <button type="button" id="openProfileBtn" class="profile-menu-btn">
@@ -65,21 +72,22 @@
             </div>
             <button id="checkoutBtn" class="add-cart-action-btn">Proceed to Checkout</button>
         </div>
-    </aside> 
+    </aside>
 
-    <!-- User Profile & Saved Measurements Modal -->
+    <!-- 4. USER PROFILE & SAVED RECOMMENDATIONS MODAL -->
     <div id="profileModal" class="profile-modal">
         <div class="profile-modal-content">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
-                <h2 id="profileWelcomeHeader" style="font-family: 'Playfair Display', serif; font-size: 24px;">Welcome, Guest</h2>
-                <button id="closeProfileBtn" class="close-btn">&times;</button>
-            </div>
-            <p id="profileEmailSubtext" style="font-size: 13px; color: #666; margin-bottom: 20px;">
+            <button id="closeProfileBtn" class="close-btn" style="float: right;">&times;</button>
+            
+            <h2 id="profileWelcomeHeader" style="font-family: 'Playfair Display', serif; font-size: 28px; margin-bottom: 6px;">
+                Welcome, Guest
+            </h2>
+            <p id="profileEmailSubtext" style="font-size: 13px; color: #666; margin-bottom: 24px;">
                 Sign in to sync your sizing history across devices.
             </p>
 
             <div class="saved-data-card">
-                <h4 style="font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: #666; margin-bottom: 8px;">
+                <h4 style="font-size: 12px; text-transform: uppercase; letter-spacing: 1px; color: #555; margin-bottom: 12px;">
                     Your Saved Body Measurements & Sizing
                 </h4>
                 
@@ -114,101 +122,187 @@
                     </div>
                 </div>
 
-                <div id="savedHistoryList" style="margin-top: 12px; font-size: 13px; color: #666;"></div>
+                <div id="savedHistoryList" style="margin-top: 16px; font-size: 13px; color: #444;"></div>
             </div>
 
-            <button id="logoutBtn" style="width: 100%; margin-top: 16px; padding: 12px; background: #fff; border: 1px solid #1a1a1a; border-radius: 4px; font-weight: 600; cursor: pointer;">
+            <button id="logoutBtn" style="margin-top: 20px; width: 100%; padding: 12px; background: #f4f4f4; border: 1px solid #ddd; border-radius: 4px; cursor: pointer; font-size: 13px;">
                 Sign Out
             </button>
         </div>
     </div>
 
-    <!-- Header & Navigation -->
-    <header class="navbar">
-        <!-- Far-Left Brand Logo and Hamburger Group -->
-        <div class="brand-group">
-            <button id="hamburgerBtn" class="hamburger-btn" aria-label="Open Navigation Menu">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
-            <a href="index.html" class="brand-logo">FF</a>
-        </div>
-
-        <div class="nav-container">
-            <nav class="nav-links" style="display: flex; align-items: center;">
-                <a href="index.html" style="font-family: 'Playfair Display', serif; font-size: 1.4rem; color: var(--text-main); font-weight: 700;">Home</a>
-                <a href="collection.html">Collection</a>
-            </nav>
-
-            <div class="nav-actions">  
-        </div>
-    </header>
-
-    <!-- Hero Section -->
-    <section class="hero-section">
-        <div class="hero-content">
-            <span class="tagline">TAILORED TO PERFECTION</span>
-            <h1>Fashion that actually fits your body.</h1>
-            <p>Say goodbye to sizing guesswork and poor quality. Discover curated style powered by interactive 3D sizing visualization.</p>
-            <a href="visualizer.html" class="cta-btn">Try Smart Visualizer</a>
-        </div>
+    <!-- 5. HERO & MAIN VISUALIZER STUDIO -->
+    <section class="collection-hero" id="collection-section">
+        <span class="tagline">Tailored to perfection</span>
+        <h1>Fashion that actually fits your body.</h1>
+        <p>Say goodbye to sizing guesswork and poor quality. Discover curated style powered by interactive 3D sizing visualization.</p>
     </section>
 
-    <!-- Join the FF Insider Club -->
-    <section class="vip-section">
-        <div class="vip-card">
-            <h2>Join the FF Insider Club</h2>
-            <p>Get instant drop alerts, sizing recommendations, and VIP offers via SMS or Email.</p>
+    <main class="visualizer-wrapper" id="visualizer">
+        <section class="studio-container">
+            <div class="studio-header">
+                <div>
+                    <h1>Precision Fit Studio</h1>
+                    <p class="subtext">Adjust skin tone and body proportions in real time to verify garment drape.</p>
+                </div>
 
-            <div class="input-tabs">
-                <button type="button" class="tab-btn active" onclick="switchVipTab('email', this)">Email</button>
-                <button type="button" class="tab-btn" onclick="switchVipTab('sms', this)">SMS</button>
+                <!-- Garment Selector Pills -->
+                <div class="garment-selector" id="garmentSelector">
+                    <button type="button" class="garment-pill active" data-name="Architectural Wool Blazer" data-price="180" data-color="#1E293B">
+                        Architectural Wool Blazer ($180)
+                    </button>
+                    <button type="button" class="garment-pill" data-name="Structured Linen Trousers" data-price="120" data-color="#475569">
+                        Structured Linen Trousers ($120)
+                    </button>
+                    <button type="button" class="garment-pill" data-name="Silk Atelier Shirt" data-price="145" data-color="#334155">
+                        Silk Atelier Shirt ($145)
+                    </button>
+                </div>
             </div>
 
-            <form id="vipForm" class="form-input-container" onsubmit="handleVipSubmit(event)">
-                <input type="email" id="vipInput" placeholder="Enter your email address..." required>
-                <button type="submit" class="submit-btn">Join</button>
-            </form>
-            <div id="vipFeedback" class="feedback-msg"></div>
-            <span class="security-badge">🔒 Encrypted & never shared with third parties.</span>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="footer-container">
-            <p>&copy; 2026 FF Precision Fit. All rights reserved.</p>
-            <div class="footer-links">
-                <a href="index.html">Home</a>
-                <a href="collection.html">Collection</a>
-                <a href="visualizer.html">Visualizer</a>
+            <!-- Privacy Choice Toggle -->
+            <div class="data-privacy-card">
+                <div class="privacy-toggle-group">
+                    <label class="switch">
+                        <input type="checkbox" id="privacyToggle" checked>
+                        <span class="slider round"></span>
+                    </label>
+                    <div>
+                        <strong>Use Custom Body Measurements</strong>
+                        <p class="subtext">Data stays local to your browser session & protected.</p>
+                    </div>
+                </div>
+                <button type="button" id="resetAvatarBtn" class="garment-pill" style="font-size: 12px;">Reset Proportions</button>
             </div>
-        </div>
-    </footer>
 
+            <div class="studio-workspace">
+                <!-- Left: Dynamic Sculpted Mannequin Viewport -->
+                <div class="mannequin-viewport">
+                    <div class="viewport-badges">
+                        <span>LIVE PROPORTION MODEL</span>
+                        <span id="bmiReadout">BMI Index: 22.9</span>
+                    </div>
+
+                    <div class="avatar-frame">
+                        <svg id="mannequin-svg" viewBox="0 0 220 380" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <linearGradient id="skinShade" x1="0%" y1="0%" x2="100%" y2="0%">
+                                    <stop offset="0%" id="skinStopLeft" stop-color="#D29E7C" />
+                                    <stop offset="50%" id="skinStopCenter" stop-color="#E5B89B" />
+                                    <stop offset="100%" id="skinStopRight" stop-color="#C68E6B" />
+                                </linearGradient>
+                            </defs>
+
+                            <ellipse cx="110" cy="368" rx="45" ry="6" fill="rgba(0,0,0,0.08)" />
+
+                            <g id="mannequin-head-group">
+                                <rect x="101" y="54" width="18" height="22" rx="6" fill="url(#skinShade)" />
+                                <ellipse cx="110" cy="34" rx="17" ry="22" fill="url(#skinShade)" />
+                            </g>
+
+                            <g id="mannequin-arms">
+                                <path id="left-arm" d="M 66 82 Q 52 135 56 195" stroke="url(#skinShade)" stroke-width="13" stroke-linecap="round" fill="none" />
+                                <path id="right-arm" d="M 154 82 Q 168 135 164 195" stroke="url(#skinShade)" stroke-width="13" stroke-linecap="round" fill="none" />
+                            </g>
+
+                            <g id="mannequin-legs">
+                                <path id="left-leg" d="M 93 195 L 89 355" stroke="url(#skinShade)" stroke-width="17" stroke-linecap="round" fill="none" />
+                                <path id="right-leg" d="M 127 195 L 131 355" stroke="url(#skinShade)" stroke-width="17" stroke-linecap="round" fill="none" />
+                            </g>
+
+                            <path id="mannequin-torso-skin"
+                                  d="M 70 76 L 150 76 L 138 148 L 144 198 L 76 198 L 82 148 Z"
+                                  fill="url(#skinShade)" />
+
+                            <path id="garment-overlay"
+                                  d="M 68 75 L 152 75 L 140 148 L 146 202 L 74 202 L 80 148 Z"
+                                  fill="#1E293B"
+                                  opacity="0.94" />
+                            <path id="garment-lapel"
+                                  d="M 96 75 L 110 125 L 124 75"
+                                  stroke="#94A3B8"
+                                  stroke-width="2"
+                                  fill="none" />
+                        </svg>
+                    </div>
+
+                    <div class="fit-verdict-badge" id="fitVerdict">
+                        <span>Selected Item: <strong id="selectedItemName">Architectural Wool Blazer</strong></span>
+                        <div class="recommended-size-tag">Recommended Size: <strong id="recommendedSize">M</strong></div>
+                        <p id="fitLatencyNote" class="latency-indicator">⚡ Size computed in 8ms (Local Engine)</p>
+                    </div>
+                </div>
+
+                <!-- Right: Sliders & Controls Panel -->
+                <div class="controls-panel">
+                    <div>
+                        <div class="control-section-title">1. Mannequin Skin Tone</div>
+                        <div class="skin-tone-picker" id="skinTonePicker">
+                            <button type="button" class="tone-swatch" data-light="#F9DFC9" data-mid="#F3CFB3" data-dark="#E0B696" style="background: #F3CFB3;" aria-label="Porcelain Tone"></button>
+                            <button type="button" class="tone-swatch active" data-light="#E5B89B" data-mid="#D29E7C" data-dark="#BC8360" style="background: #D29E7C;" aria-label="Warm Beige Tone"></button>
+                            <button type="button" class="tone-swatch" data-light="#C68E6B" data-mid="#B07652" data-dark="#965E3C" style="background: #B07652;" aria-label="Olive Tan Tone"></button>
+                            <button type="button" class="tone-swatch" data-light="#945D3E" data-mid="#7C492D" data-dark="#63361E" style="background: #7C492D;" aria-label="Rich Chestnut Tone"></button>
+                            <button type="button" class="tone-swatch" data-light="#5C3824" data-mid="#472919" data-dark="#331B0E" style="background: #472919;" aria-label="Deep Espresso Tone"></button>
+                        </div>
+
+                        <div id="customMeasurementForm">
+                            <div class="control-section-title" style="margin-top: 20px;">2. Body Calibration Sliders</div>
+                            
+                            <div class="control-group">
+                                <div class="control-label-row">
+                                    <label for="heightInput">Height</label>
+                                    <span><strong id="heightVal">175</strong> cm</span>
+                                </div>
+                                <input type="range" id="heightInput" min="145" max="205" value="175">
+                            </div>
+
+                            <div class="control-group">
+                                <div class="control-label-row">
+                                    <label for="weightInput">Weight</label>
+                                    <span><strong id="weightVal">70</strong> kg</span>
+                                </div>
+                                <input type="range" id="weightInput" min="45" max="135" value="70">
+                            </div>
+
+                            <div class="control-group">
+                                <div class="control-label-row">
+                                    <label for="chestInput">Chest / Bust</label>
+                                    <span><strong id="chestVal">96</strong> cm</span>
+                                </div>
+                                <input type="range" id="chestInput" min="75" max="130" value="96">
+                            </div>
+
+                            <div class="control-group">
+                                <div class="control-label-row">
+                                    <label for="waistInput">Waist</label>
+                                    <span><strong id="waistVal">80</strong> cm</span>
+                                </div>
+                                <input type="range" id="waistInput" min="60" max="120" value="80">
+                            </div>
+
+                            <div class="control-group">
+                                <div class="control-label-row">
+                                    <label for="hipsInput">Hips</label>
+                                    <span><strong id="hipsVal">98</strong> cm</span>
+                                </div>
+                                <input type="range" id="hipsInput" min="80" max="140" value="98">
+                            </div>
+
+                            <div class="control-group">
+                                <div class="control-label-row">
+                                    <label for="inseamInput">Inseam</label>
+                                    <span><strong id="inseamVal">81</strong> cm</span>
+                                </div>
+                                <input type="range" id="inseamInput" min="65" max="95" value="81">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Load external JS script -->
     <script src="script.js"></script>
-    <script>
-        function switchVipTab(type, btn) {
-            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
-            const input = document.getElementById('vipInput');
-            if (type === 'sms') {
-                input.type = 'tel';
-                input.placeholder = 'Enter your mobile number...';
-            } else {
-                input.type = 'email';
-                input.placeholder = 'Enter your email address...';
-            }
-        }
-
-        function handleVipSubmit(e) {
-            e.preventDefault();
-            const val = document.getElementById('vipInput').value;
-            document.getElementById('vipFeedback').style.color = '#10B981';
-            document.getElementById('vipFeedback').textContent = `Welcome to the FF Insider Club! Alerts activated for ${val}.`;
-            document.getElementById('vipForm').reset();
-        }
-    </script>
 </body>
-</html>
+</html> 
