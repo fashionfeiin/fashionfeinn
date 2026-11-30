@@ -250,7 +250,7 @@ document.getElementById('logoutBtn')?.addEventListener('click', async () => {
     document.getElementById('profileModal')?.classList.remove('active');
     window.location.reload(); 
     async function fetchApiData() {
-    const url = 'https://'rapidapi.com';
+    const url = 'https://rapidapi.com';
     const options = {
         method: 'GET',
         headers: {
