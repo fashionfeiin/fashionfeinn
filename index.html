@@ -1,0 +1,1577 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StyledBYB | Brenda Gonzalez — Executive Presence, Image Consulting & Keynote Speaking</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cormorant Garamond (Editorial Serif) & Plus Jakarta Sans (Clean Modern Sans) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        alabaster: '#FAF8F5',
+                        ivory: '#F3EFEA',
+                        espresso: '#1A1817',
+                        charcoal: '#2D2927',
+                        champagne: '#B8925A',
+                        champagneLight: '#D4B684',
+                        blush: '#D4A5A5',
+                        blushSoft: '#F2E4E4',
+                        taupe: '#78716C'
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #FAF8F5;
+            color: #1A1817;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+        }
+        .font-editorial {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+        }
+        /* Subtle tweed texture overlay inspired by Brenda's signature blazer */
+        .tweed-pattern {
+            background-image: radial-gradient(#B8925A 0.65px, transparent 0.65px), radial-gradient(#D4A5A5 0.65px, #FAF8F5 0.65px);
+            background-size: 26px 26px;
+            background-position: 0 0, 13px 13px;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F3EFEA;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #B8925A;
+            border-radius: 9999px;
+        }
+        @keyframes pulseSoft {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.04); opacity: 0.9; }
+        }
+        .animate-pulse-soft {
+            animation: pulseSoft 3s ease-in-out infinite;
+        }
+        .glass-panel {
+            background: rgba(250, 248, 245, 0.92);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-champagne selection:text-white">
+
+    <!-- Top Announcement Bar for TEDx & Live Updates -->
+    <div class="bg-espresso text-alabaster text-xs py-2.5 px-4 border-b border-champagne/30">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+                <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-widest bg-red-600 text-white">TEDx Update</span>
+                <span class="text-alabaster/90 truncate">Now booking 2027 Keynotes, Corporate Executive Presence & Fashion Entrepreneurship Cohorts.</span>
+            </div>
+            <div class="flex items-center gap-4 text-champagneLight font-medium">
+                <a href="#calendar-section" class="hover:underline flex items-center gap-1">
+                    <span>View Speaking Dates</span>
+                    <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                </a>
+                <a href="https://styledbyb.net/" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-1 hover:underline">
+                    <span>styledbyb.net</span>
+                    <i data-lucide="external-link" class="w-3 h-3"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation Header -->
+    <header class="sticky top-0 z-40 glass-panel border-b border-espresso/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <!-- Brand Logo -->
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 rounded-full bg-espresso text-champagne flex items-center justify-center font-editorial text-2xl font-bold tracking-tight border border-champagne/50 shadow-sm group-hover:scale-105 transition">
+                    B
+                </div>
+                <div>
+                    <span class="font-editorial text-2xl sm:text-3xl font-bold tracking-tight text-espresso block leading-none">StyledBYB</span>
+                    <span class="text-[10px] uppercase tracking-[0.24em] text-taupe font-medium">Executive Presence</span>
+                </div>
+            </a>
+
+            <!-- Desktop Navigation -->
+            <nav class="hidden lg:flex items-center gap-8 text-sm font-medium text-charcoal">
+                <a href="#services" class="hover:text-champagne transition">Programs & Consulting</a>
+                <a href="#fashion-entrepreneurship" class="hover:text-champagne transition">Fashion Entrepreneurship</a>
+                <a href="#calendar-section" class="hover:text-champagne transition flex items-center gap-1.5">
+                    <span>Calendar & TEDx</span>
+                    <span class="w-2 h-2 rounded-full bg-champagne"></span>
+                </a>
+                <a href="#media-connections" class="hover:text-champagne transition">Media & Press</a>
+                <a href="#about-brenda" class="hover:text-champagne transition">Meet Brenda</a>
+            </nav>
+
+            <!-- Action Buttons -->
+            <div class="flex items-center gap-2.5 sm:gap-3">
+                <button onclick="openBookingModal('One-on-One Image Consulting')" class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-full border border-espresso/20 text-xs font-semibold uppercase tracking-wider text-espresso hover:bg-espresso hover:text-alabaster transition">
+                    <i data-lucide="calendar" class="w-3.5 h-3.5 text-champagne"></i>
+                    <span>Book Session</span>
+                </button>
+                <button onclick="toggleChatDrawer(true)" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-espresso text-alabaster text-xs font-semibold uppercase tracking-wider shadow-md hover:bg-charcoal transition border border-champagne/40">
+                    <i data-lucide="sparkles" class="w-3.5 h-3.5 text-champagne"></i>
+                    <span>AI Concierge</span>
+                </button>
+                <!-- Mobile Menu Toggle -->
+                <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="lg:hidden p-2 rounded-xl border border-espresso/15 text-espresso hover:bg-ivory" aria-label="Open menu">
+                    <i data-lucide="menu" class="w-5 h-5"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-alabaster border-b border-espresso/10 px-6 py-5 space-y-3">
+            <a href="#services" onclick="toggleMobileMenu()" class="block py-2 text-sm font-medium text-espresso hover:text-champagne">Programs & Consulting</a>
+            <a href="#fashion-entrepreneurship" onclick="toggleMobileMenu()" class="block py-2 text-sm font-medium text-espresso hover:text-champagne">Fashion Entrepreneurship Programming</a>
+            <a href="#calendar-section" onclick="toggleMobileMenu()" class="block py-2 text-sm font-medium text-espresso hover:text-champagne">Calendar & TEDx Updates</a>
+            <a href="#media-connections" onclick="toggleMobileMenu()" class="block py-2 text-sm font-medium text-espresso hover:text-champagne">Media, Press & Links</a>
+            <a href="#about-brenda" onclick="toggleMobileMenu()" class="block py-2 text-sm font-medium text-espresso hover:text-champagne">Meet the Expert — Brenda Gonzalez</a>
+            <div class="pt-2">
+                <button onclick="toggleMobileMenu(); openBookingModal('One-on-One Image Consulting')" class="w-full py-3 rounded-full bg-champagne text-white text-xs font-semibold uppercase tracking-widest">
+                    Schedule Consultation
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="relative overflow-hidden border-b border-espresso/10">
+        <div class="absolute inset-0 tweed-pattern opacity-45 pointer-events-none"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-24 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Left Editorial Copy -->
+                <div class="lg:col-span-7 space-y-7">
+                    <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-blushSoft/80 border border-blush/50 text-espresso text-xs font-semibold tracking-wider uppercase">
+                        <span class="w-2 h-2 rounded-full bg-champagne"></span>
+                        <span>Executive Presence & Image Architecture</span>
+                    </div>
+
+                    <h1 class="font-editorial text-5xl sm:text-6xl lg:text-7xl font-semibold text-espresso leading-[1.05] tracking-tight">
+                        Bringing Structure to <span class="italic font-normal text-champagne">Executive Presence.</span>
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-charcoal/85 max-w-2xl leading-relaxed font-light">
+                        Led by Executive Presence Consultant and TEDx Speaker <strong class="font-semibold text-espresso">Brenda Gonzalez</strong>, StyledBYB elevates leadership from an abstract concept into a defined, intentional standard—merging aesthetic precision with measurable business impact.
+                    </p>
+
+                    <!-- Pillar Quick Pills -->
+                    <div class="flex flex-wrap gap-2 pt-1">
+                        <a href="#services" class="px-3.5 py-1.5 rounded-full bg-white border border-espresso/15 text-xs font-medium text-espresso hover:border-champagne transition">One-on-One Image Consulting</a>
+                        <a href="#services" class="px-3.5 py-1.5 rounded-full bg-white border border-espresso/15 text-xs font-medium text-espresso hover:border-champagne transition">Corporate Programming</a>
+                        <a href="#services" class="px-3.5 py-1.5 rounded-full bg-white border border-espresso/15 text-xs font-medium text-espresso hover:border-champagne transition">Keynote Speaking</a>
+                        <a href="#fashion-entrepreneurship" class="px-3.5 py-1.5 rounded-full bg-white border border-espresso/15 text-xs font-medium text-espresso hover:border-champagne transition">Fashion Entrepreneurship</a>
+                    </div>
+
+                    <!-- Primary CTAs -->
+                    <div class="flex flex-wrap items-center gap-4 pt-2">
+                        <button onclick="openBookingModal('One-on-One Image Consulting')" class="px-7 py-4 rounded-full bg-espresso text-alabaster text-xs font-semibold uppercase tracking-[0.18em] hover:bg-charcoal transition shadow-lg flex items-center gap-2.5">
+                            <span>Reserve a Consultation</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4 text-champagne"></i>
+                        </button>
+                        <button onclick="toggleChatDrawer(true)" class="px-7 py-4 rounded-full bg-white text-espresso border border-espresso/20 text-xs font-semibold uppercase tracking-[0.18em] hover:border-champagne transition shadow-sm flex items-center gap-2.5">
+                            <i data-lucide="message-square-sparkles" class="w-4 h-4 text-champagne"></i>
+                            <span>Ask StyledBYB AI</span>
+                        </button>
+                    </div>
+
+                    <!-- Credibility Metrics -->
+                    <div class="grid grid-cols-3 gap-6 pt-6 border-t border-espresso/10 max-w-lg">
+                        <div>
+                            <p class="font-editorial text-3xl font-bold text-espresso">TEDx</p>
+                            <p class="text-xs text-taupe mt-0.5">Featured Speaker</p>
+                        </div>
+                        <div>
+                            <p class="font-editorial text-3xl font-bold text-espresso">500+</p>
+                            <p class="text-xs text-taupe mt-0.5">NYFW Audience Produced</p>
+                        </div>
+                        <div>
+                            <p class="font-editorial text-3xl font-bold text-espresso">4 Pillars</p>
+                            <p class="text-xs text-taupe mt-0.5">Advisory & Keynotes</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Editorial Portrait Card -->
+                <div class="lg:col-span-5">
+                    <div class="relative mx-auto max-w-md">
+                        <!-- Decorative Champagne Frame -->
+                        <div class="absolute -inset-3 rounded-[2rem] border border-champagne/45 transform rotate-2 pointer-events-none"></div>
+                        <div class="relative rounded-[1.75rem] overflow-hidden bg-ivory shadow-2xl border border-espresso/10">
+                            <img
+                                src="Screenshot 2026-12-02 at 12.41.32 PM.png"
+                                onerror="this.onerror=null; this.src='https://placehold.co/640x760/F3EFEA/1A1817?text=Brenda+Gonzalez+%7C+StyledBYB';"
+                                alt="Brenda Gonzalez — Founder of StyledBYB, Executive Presence Consultant and TEDx Speaker"
+                                class="w-full h-[460px] sm:h-[520px] object-cover object-top"
+                            >
+                            <!-- Editorial Caption Overlay -->
+                            <div class="absolute bottom-4 left-4 right-4 glass-panel rounded-2xl p-4 border border-espresso/10 shadow-lg flex items-center justify-between">
+                                <div>
+                                    <p class="font-editorial text-xl font-bold text-espresso leading-tight">Brenda Gonzalez</p>
+                                    <p class="text-xs text-taupe">Executive Presence Consultant & TEDx Speaker</p>
+                                </div>
+                                <a href="#about-brenda" class="w-9 h-9 rounded-full bg-espresso text-champagne flex items-center justify-center hover:scale-105 transition" title="Read Brenda's Bio">
+                                    <i data-lucide="arrow-down-right" class="w-4 h-4"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CORE SERVICES & PROGRAMS SECTION -->
+    <section id="services" class="py-20 lg:py-28 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6">
+            <div>
+                <span class="text-xs font-semibold uppercase tracking-[0.22em] text-champagne block mb-2">Signature Offerings</span>
+                <h2 class="font-editorial text-4xl sm:text-5xl font-semibold text-espresso">Advisory, Speaking & Curriculum</h2>
+            </div>
+            <p class="text-sm text-charcoal/80 max-w-md leading-relaxed">
+                Every engagement is structured to align personal identity, visual authority, and organizational leadership standards.
+            </p>
+        </div>
+
+        <!-- 3 Executive Pillars Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+            <!-- Pillar 1: One-on-One Image Consulting -->
+            <div class="group bg-white rounded-3xl p-8 border border-espresso/10 hover:border-champagne transition-all duration-300 shadow-sm hover:shadow-xl flex flex-col justify-between">
+                <div>
+                    <div class="w-12 h-12 rounded-2xl bg-blushSoft text-espresso flex items-center justify-center mb-6 group-hover:bg-espresso group-hover:text-champagne transition">
+                        <i data-lucide="gem" class="w-6 h-6"></i>
+                    </div>
+                    <span class="text-[11px] uppercase tracking-widest text-champagne font-semibold">Private Advisory</span>
+                    <h3 class="font-editorial text-3xl font-semibold text-espresso mt-1 mb-4">One-on-One Image Consulting</h3>
+                    <p class="text-sm text-charcoal/80 leading-relaxed mb-6">
+                        Bespoke executive image architecture for founders, C-suite leaders, and rising executives. We refine wardrobe strategy, visual authority, and high-stakes presence so how you are perceived matches the caliber of your leadership.
+                    </p>
+                    <ul class="space-y-2.5 text-xs text-charcoal/90 mb-8">
+                        <li class="flex items-center gap-2">
+                            <i data-lucide="check" class="w-4 h-4 text-champagne shrink-0"></i>
+                            <span>Executive Wardrobe Audit & Signature Capsule Curation</span>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i data-lucide="check" class="w-4 h-4 text-champagne shrink-0"></i>
+                            <span>Media, Keynote & Boardroom Visual Positioning</span>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i data-lucide="check" class="w-4 h-4 text-champagne shrink-0"></i>
+                            <span>1:1 Executive Presence & Perception Strategy</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="pt-4 border-t border-espresso/10 flex items-center justify-between">
+                    <button onclick="openBookingModal('One-on-One Image Consulting')" class="text-xs font-semibold uppercase tracking-wider text-espresso group-hover:text-champagne flex items-center gap-1.5 transition">
+                        <span>Book Private Session</span>
+                        <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                    </button>
+                    <button onclick="askAIAbout('Tell me more about One-on-One Image Consulting with Brenda Gonzalez and what to expect.')" class="text-xs text-taupe hover:text-espresso underline">
+                        Ask AI
+                    </button>
+                </div>
+            </div>
+
+            <!-- Pillar 2: Corporate Programming -->
+            <div class="group bg-white rounded-3xl p-8 border border-espresso/10 hover:border-champagne transition-all duration-300 shadow-sm hover:shadow-xl flex flex-col justify-between">
+                <div>
+                    <div class="w-12 h-12 rounded-2xl bg-ivory text-espresso flex items-center justify-center mb-6 group-hover:bg-espresso group-hover:text-champagne transition">
+                        <i data-lucide="briefcase" class="w-6 h-6"></i>
+                    </div>
+                    <span class="text-[11px] uppercase tracking-widest text-champagne font-semibold">Enterprise & Talent Strategy</span>
+                    <h3 class="font-editorial text-3xl font-semibold text-espresso mt-1 mb-4">Corporate Programming</h3>
+                    <p class="text-sm text-charcoal/80 leading-relaxed mb-6">
+                        Multi-session workshops and leadership development intensives that turn executive presence from an unspoken expectation into a clear, equitable organizational standard across emerging and senior leaders.
+                    </p>
+                    <ul class="space-y-2.5 text-xs text-charcoal/90 mb-8">
+                        <li class="flex items-center gap-2">
+                            <i data-lucide="check" class="w-4 h-4 text-champagne shrink-0"></i>
+                            <span>Interactive Leadership & Talent Strategy Workshops</span>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i data-lucide="check" class="w-4 h-4 text-champagne shrink-0"></i>
+                            <span>High-Stakes Communication & Visual Credibility</span>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i data-lucide="check" class="w-4 h-4 text-champagne shrink-0"></i>
+                            <span>Custom Multi-Session Cohort Architecture</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="pt-4 border-t border-espresso/10 flex items-center justify-between">
+                    <button onclick="openBookingModal('Corporate Programming')" class="text-xs font-semibold uppercase tracking-wider text-espresso group-hover:text-champagne flex items-center gap-1.5 transition">
+                        <span>Request Corporate Proposal</span>
+                        <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                    </button>
+                    <button onclick="askAIAbout('How does StyledBYB Corporate Programming help organizations develop leadership presence?')" class="text-xs text-taupe hover:text-espresso underline">
+                        Ask AI
+                    </button>
+                </div>
+            </div>
+
+            <!-- Pillar 3: Keynote Speaking -->
+            <div class="group bg-white rounded-3xl p-8 border border-espresso/10 hover:border-champagne transition-all duration-300 shadow-sm hover:shadow-xl flex flex-col justify-between">
+                <div>
+                    <div class="w-12 h-12 rounded-2xl bg-blushSoft text-espresso flex items-center justify-center mb-6 group-hover:bg-espresso group-hover:text-champagne transition">
+                        <i data-lucide="mic" class="w-6 h-6"></i>
+                    </div>
+                    <span class="text-[11px] uppercase tracking-widest text-champagne font-semibold">TEDx & Global Stages</span>
+                    <h3 class="font-editorial text-3xl font-semibold text-espresso mt-1 mb-4">Keynote Speaking</h3>
+                    <p class="text-sm text-charcoal/80 leading-relaxed mb-6">
+                        Compelling, actionable keynotes for conferences, summits, and institutional forums exploring the intersection of executive presence, perception, identity, and visible leadership advancement.
+                    </p>
+                    <ul class="space-y-2.5 text-xs text-charcoal/90 mb-8">
+                        <li class="flex items-center gap-2">
+                            <i data-lucide="check" class="w-4 h-4 text-champagne shrink-0"></i>
+                            <span>Signature Keynote: Bringing Structure to Executive Presence</span>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i data-lucide="check" class="w-4 h-4 text-champagne shrink-0"></i>
+                            <span>Fireside Chats, Executive Panels & Summit Keynotes</span>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i data-lucide="check" class="w-4 h-4 text-champagne shrink-0"></i>
+                            <span>Live TEDx Updates & Speaking Tour Calendar</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="pt-4 border-t border-espresso/10 flex items-center justify-between">
+                    <button onclick="openBookingModal('Keynote Speaking')" class="text-xs font-semibold uppercase tracking-wider text-espresso group-hover:text-champagne flex items-center gap-1.5 transition">
+                        <span>Inquire for Speaking</span>
+                        <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                    </button>
+                    <button onclick="askAIAbout('What topics does Brenda Gonzalez cover in her Keynote Speaking and TEDx talks?')" class="text-xs text-taupe hover:text-espresso underline">
+                        Ask AI
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pillar 4 Featured Spotlight: Fashion Entrepreneurship Programming (Exact User Content) -->
+        <div id="fashion-entrepreneurship" class="rounded-[2rem] bg-espresso text-alabaster p-8 sm:p-12 lg:p-14 shadow-2xl border border-champagne/30 relative overflow-hidden">
+            <div class="absolute top-0 right-0 w-80 h-80 bg-champagne/10 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center relative z-10">
+                <div class="lg:col-span-7 space-y-5">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-champagne/20 border border-champagne/40 text-champagneLight text-xs font-semibold uppercase tracking-widest">
+                        <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                        <span>Academic & Emerging Creatives Flagship</span>
+                    </div>
+
+                    <h3 class="font-editorial text-3xl sm:text-5xl font-semibold text-white leading-tight">
+                        Fashion Entrepreneurship Programming
+                    </h3>
+
+                    <p class="text-sm sm:text-base text-alabaster/90 leading-relaxed">
+                        Fashion Entrepreneurship Programming is designed to help students and emerging creatives turn their ideas into clear, viable business concepts. These programs bridge the gap between creativity and strategy by teaching how to build a brand that is not only visually compelling but also positioned for growth and opportunity.
+                    </p>
+
+                    <p class="text-sm sm:text-base text-alabaster/85 leading-relaxed">
+                        Through a focus on brand development, market positioning, and the connection between fashion, identity, and leadership, students gain the tools to think beyond design and understand how to present, communicate, and scale their ideas in real-world environments.
+                    </p>
+
+                    <div class="pt-3 flex flex-wrap gap-3">
+                        <button onclick="openBookingModal('Fashion Entrepreneurship Programming')" class="px-6 py-3.5 rounded-full bg-champagne text-espresso text-xs font-bold uppercase tracking-widest hover:bg-champagneLight transition shadow-md">
+                            Bring Program to Your Campus / Cohort
+                        </button>
+                        <button onclick="askAIAbout('Explain the Fashion Entrepreneurship Programming curriculum and outcomes.')" class="px-6 py-3.5 rounded-full border border-alabaster/25 text-alabaster text-xs font-semibold uppercase tracking-widest hover:bg-white/10 transition">
+                            Discuss Curriculum with AI
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Participants Gain Card -->
+                <div class="lg:col-span-5">
+                    <div class="bg-charcoal/90 border border-champagne/30 rounded-3xl p-7 sm:p-8 shadow-inner">
+                        <h4 class="font-editorial text-2xl sm:text-3xl font-semibold text-champagneLight mb-5 flex items-center gap-2.5">
+                            <i data-lucide="award" class="w-6 h-6 text-champagne"></i>
+                            <span>Participants gain:</span>
+                        </h4>
+                        <ul class="space-y-4">
+                            <li class="flex items-start gap-3.5">
+                                <span class="w-6 h-6 rounded-full bg-champagne/20 text-champagne flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">1</span>
+                                <span class="text-sm text-alabaster/95 leading-snug">A clear understanding of how to build and position a fashion brand</span>
+                            </li>
+                            <li class="flex items-start gap-3.5">
+                                <span class="w-6 h-6 rounded-full bg-champagne/20 text-champagne flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">2</span>
+                                <span class="text-sm text-alabaster/95 leading-snug">Tools to translate creativity into business opportunities</span>
+                            </li>
+                            <li class="flex items-start gap-3.5">
+                                <span class="w-6 h-6 rounded-full bg-champagne/20 text-champagne flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">3</span>
+                                <span class="text-sm text-alabaster/95 leading-snug">Confidence in presenting their ideas and identity</span>
+                            </li>
+                            <li class="flex items-start gap-3.5">
+                                <span class="w-6 h-6 rounded-full bg-champagne/20 text-champagne flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">4</span>
+                                <span class="text-sm text-alabaster/95 leading-snug">Insight into how image and perception influence success</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- INTERACTIVE CLIENT & SPEAKER CALENDAR (TEDx UPDATES, EVENTS & BOOKINGS) -->
+    <section id="calendar-section" class="py-20 bg-ivory border-y border-espresso/10 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <!-- Section Header + Owner Mode Switch -->
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+                <div>
+                    <span class="text-xs font-semibold uppercase tracking-[0.22em] text-champagne block mb-2">Live Schedule & Speaking Tour</span>
+                    <h2 class="font-editorial text-4xl sm:text-5xl font-semibold text-espresso">TEDx Updates, Events & Client Calendar</h2>
+                    <p class="text-sm text-charcoal/80 mt-2 max-w-2xl">
+                        Explore upcoming TEDx talks, keynote engagements, Fashion Entrepreneurship cohorts, and open 1-on-1 consulting dates—or add your own session directly to the schedule.
+                    </p>
+                </div>
+
+                <!-- Controls for Both Clients and Brenda (Owner) -->
+                <div class="flex flex-wrap items-center gap-3">
+                    <!-- Owner / Brenda Admin Toggle -->
+                    <button id="owner-mode-btn" onclick="toggleOwnerMode()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white border border-espresso/20 text-xs font-semibold text-espresso hover:border-champagne transition shadow-sm">
+                        <i data-lucide="shield-check" class="w-4 h-4 text-champagne"></i>
+                        <span id="owner-mode-label">Owner Mode: Off</span>
+                    </button>
+
+                    <button onclick="openEventCreatorModal()" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-espresso text-alabaster text-xs font-semibold uppercase tracking-wider hover:bg-charcoal transition shadow-md">
+                        <i data-lucide="plus" class="w-4 h-4 text-champagne"></i>
+                        <span>Add Event / Book Date</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Category Filter Pills -->
+            <div class="flex flex-wrap items-center gap-2 mb-8">
+                <button onclick="setCalendarFilter('all')" data-filter="all" class="cal-filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-espresso text-alabaster transition">
+                    All Events & Dates
+                </button>
+                <button onclick="setCalendarFilter('tedx')" data-filter="tedx" class="cal-filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-white text-espresso border border-espresso/15 hover:border-red-500 transition flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-full bg-red-600"></span>
+                    <span>TEDx & Keynotes</span>
+                </button>
+                <button onclick="setCalendarFilter('consulting')" data-filter="consulting" class="cal-filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-white text-espresso border border-espresso/15 hover:border-champagne transition flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-full bg-champagne"></span>
+                    <span>1-on-1 Consulting Slots</span>
+                </button>
+                <button onclick="setCalendarFilter('workshop')" data-filter="workshop" class="cal-filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-white text-espresso border border-espresso/15 hover:border-emerald-600 transition flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
+                    <span>Corporate & Fashion Programs</span>
+                </button>
+            </div>
+
+            <!-- Main Calendar + Event Feed Grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <!-- Interactive Monthly Grid (7 Cols) -->
+                <div class="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-8 border border-espresso/10 shadow-sm">
+                    <div class="flex items-center justify-between mb-6">
+                        <div>
+                            <h3 id="calendar-month-title" class="font-editorial text-3xl font-bold text-espresso">December 2026</h3>
+                            <p class="text-xs text-taupe">Click any date to inspect events or schedule a session</p>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button onclick="changeMonth(-1)" class="p-2.5 rounded-full border border-espresso/15 hover:bg-ivory text-espresso transition" aria-label="Previous month">
+                                <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                            </button>
+                            <button onclick="resetToCurrentMonth()" class="px-3 py-1.5 rounded-full border border-espresso/15 text-xs font-medium hover:bg-ivory text-espresso transition">
+                                Dec 2026
+                            </button>
+                            <button onclick="changeMonth(1)" class="p-2.5 rounded-full border border-espresso/15 hover:bg-ivory text-espresso transition" aria-label="Next month">
+                                <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Days of Week Header -->
+                    <div class="grid grid-cols-7 gap-1 text-center text-[11px] font-semibold uppercase tracking-wider text-taupe mb-2">
+                        <div>Sun</div>
+                        <div>Mon</div>
+                        <div>Tue</div>
+                        <div>Wed</div>
+                        <div>Thu</div>
+                        <div>Fri</div>
+                        <div>Sat</div>
+                    </div>
+
+                    <!-- Calendar Days Container -->
+                    <div id="calendar-days-grid" class="grid grid-cols-7 gap-1.5 sm:gap-2">
+                        <!-- Dynamically rendered via JS -->
+                    </div>
+
+                    <!-- Selected Date Quick Inspector -->
+                    <div id="selected-date-panel" class="mt-6 pt-5 border-t border-espresso/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div>
+                            <span class="text-[11px] uppercase tracking-wider text-champagne font-semibold">Selected Date</span>
+                            <p id="selected-date-label" class="font-editorial text-xl font-bold text-espresso">December 4, 2026</p>
+                            <p id="selected-date-summary" class="text-xs text-taupe">Select a highlighted date or schedule a consultation.</p>
+                        </div>
+                        <button onclick="openEventCreatorModal(selectedDateStr)" class="px-4 py-2.5 rounded-full bg-blushSoft text-espresso border border-blush text-xs font-semibold hover:bg-blush/30 transition shrink-0">
+                            + Schedule on This Date
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Right Column: TEDx Announcements & Upcoming Events Feed (5 Cols) -->
+                <div class="lg:col-span-5 space-y-4">
+                    <div class="bg-espresso text-alabaster rounded-3xl p-6 border border-champagne/30 shadow-md">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-red-400">
+                                <span class="w-2 h-2 rounded-full bg-red-500 animate-ping"></span>
+                                <span>TEDx Speaker Bulletin</span>
+                            </span>
+                            <span class="text-[11px] text-champagneLight">Official Updates</span>
+                        </div>
+                        <h4 class="font-editorial text-2xl font-semibold text-white">“Bringing Structure to Executive Presence”</h4>
+                        <p class="text-xs text-alabaster/80 mt-1.5 leading-relaxed">
+                            Brenda Gonzalez continues her TEDx speaking engagements and executive tours. RSVP to upcoming talks below or book Brenda for your 2027 conference.
+                        </p>
+                    </div>
+
+                    <!-- Scrollable Events List -->
+                    <div id="events-feed-list" class="space-y-3 max-h-[460px] overflow-y-auto pr-1">
+                        <!-- Dynamically rendered event cards -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MEDIA, PRESS & OFFICIAL CONNECTIONS SECTION -->
+    <section id="media-connections" class="py-20 lg:py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-14">
+            <span class="text-xs font-semibold uppercase tracking-[0.22em] text-champagne block mb-2">Press, Media & Digital Ecosystem</span>
+            <h2 class="font-editorial text-4xl sm:text-5xl font-semibold text-espresso">Featured & Connected</h2>
+            <p class="text-sm text-charcoal/80 mt-3">
+                Explore Brenda Gonzalez’s media features, keynote reels, marketing insights, and official StyledBYB platforms.
+            </p>
+        </div>
+
+        <!-- Featured YouTube Video Thumbnail Showcase + Connection Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch mb-10">
+            <!-- YouTube Feature Card with Interactive Video Preview -->
+            <div class="lg:col-span-6 bg-white rounded-3xl overflow-hidden border border-espresso/10 shadow-sm hover:shadow-xl transition group flex flex-col">
+                <div class="relative aspect-video bg-espresso overflow-hidden cursor-pointer" onclick="openVideoModal()">
+                    <!-- Styled Editorial Thumbnail Frame -->
+                    <img
+                        src="Screenshot 2026-12-02 at 12.41.32 PM.png"
+                        onerror="this.onerror=null; this.src='https://placehold.co/800x450/1A1817/B8925A?text=StyledBYB+%7C+Brenda+Gonzalez+YouTube';"
+                        alt="Brenda Gonzalez YouTube Keynote & Executive Presence Feature"
+                        class="w-full h-full object-cover object-top opacity-80 group-hover:scale-105 transition duration-500"
+                    >
+                    <div class="absolute inset-0 bg-gradient-to-t from-espresso via-espresso/40 to-transparent"></div>
+                    <div class="absolute top-4 left-4 flex items-center gap-2">
+                        <span class="px-3 py-1 rounded-full bg-red-600 text-white text-[11px] font-bold uppercase tracking-wider flex items-center gap-1.5 shadow">
+                            <i data-lucide="youtube" class="w-3.5 h-3.5"></i>
+                            <span>YouTube Feature</span>
+                        </span>
+                    </div>
+                    <!-- Play Button -->
+                    <div class="absolute inset-0 flex items-center justify-center">
+                        <div class="w-16 h-16 rounded-full bg-white/95 text-espresso flex items-center justify-center shadow-2xl group-hover:scale-110 transition">
+                            <i data-lucide="play" class="w-7 h-7 fill-espresso ml-0.5"></i>
+                        </div>
+                    </div>
+                    <div class="absolute bottom-4 left-5 right-5 text-white">
+                        <p class="text-xs uppercase tracking-widest text-champagneLight font-semibold">Watch Keynote & Style Reel</p>
+                        <h3 class="font-editorial text-2xl sm:text-3xl font-semibold">Executive Presence, TEDx & NYFW Creative Direction</h3>
+                    </div>
+                </div>
+                <div class="p-6 flex items-center justify-between gap-4 bg-white mt-auto">
+                    <div>
+                        <p class="text-xs font-semibold text-espresso">StyledBYB Official YouTube Channel</p>
+                        <p class="text-xs text-taupe">Keynote highlights, image architecture & behind-the-scenes</p>
+                    </div>
+                    <a href="https://www.youtube.com/results?search_query=Brenda+Gonzalez+StyledBYB+TEDx" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-full bg-espresso text-alabaster text-xs font-semibold hover:bg-charcoal transition shrink-0 flex items-center gap-1.5">
+                        <span>Open YouTube</span>
+                        <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Right 6 Cols: Official Website, Instagram, News 12, HubSpot & Marketing Cards -->
+            <div class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <!-- Official Website: styledbyb.net -->
+                <a href="https://styledbyb.net/" target="_blank" rel="noopener noreferrer" class="bg-espresso text-alabaster rounded-3xl p-6 border border-champagne/40 hover:border-champagne transition shadow-sm hover:shadow-lg flex flex-col justify-between group">
+                    <div class="flex items-center justify-between">
+                        <div class="w-11 h-11 rounded-2xl bg-champagne/20 text-champagne flex items-center justify-center">
+                            <i data-lucide="globe" class="w-5 h-5"></i>
+                        </div>
+                        <i data-lucide="arrow-up-right" class="w-5 h-5 text-champagne group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition"></i>
+                    </div>
+                    <div class="mt-6">
+                        <span class="text-[10px] uppercase tracking-widest text-champagneLight font-semibold">Official Portal</span>
+                        <h3 class="font-editorial text-2xl font-semibold text-white mt-0.5">styledbyb.net</h3>
+                        <p class="text-xs text-alabaster/75 mt-1">Explore full portfolios, private client retainers & press kits.</p>
+                    </div>
+                </a>
+
+                <!-- Instagram Connection -->
+                <a href="https://www.instagram.com/styledbyb/" target="_blank" rel="noopener noreferrer" class="bg-white rounded-3xl p-6 border border-espresso/10 hover:border-champagne transition shadow-sm hover:shadow-lg flex flex-col justify-between group">
+                    <div class="flex items-center justify-between">
+                        <div class="w-11 h-11 rounded-2xl bg-blushSoft text-espresso flex items-center justify-center">
+                            <i data-lucide="instagram" class="w-5 h-5"></i>
+                        </div>
+                        <i data-lucide="arrow-up-right" class="w-5 h-5 text-taupe group-hover:text-espresso transition"></i>
+                    </div>
+                    <div class="mt-6">
+                        <span class="text-[10px] uppercase tracking-widest text-champagne font-semibold">Social & Daily Styling</span>
+                        <h3 class="font-editorial text-2xl font-semibold text-espresso mt-0.5">Instagram</h3>
+                        <p class="text-xs text-taupe mt-1">Follow @styledbyb for executive style lookbooks, TEDx reels & NYFW moments.</p>
+                    </div>
+                </a>
+
+                <!-- News 12 Feature -->
+                <a href="https://www.google.com/search?q=Brenda+Gonzalez+StyledBYB+News+12" target="_blank" rel="noopener noreferrer" class="bg-white rounded-3xl p-6 border border-espresso/10 hover:border-champagne transition shadow-sm hover:shadow-lg flex flex-col justify-between group">
+                    <div class="flex items-center justify-between">
+                        <div class="px-3 py-1.5 rounded-xl bg-blue-950 text-white font-bold text-xs tracking-wider">
+                            NEWS 12
+                        </div>
+                        <i data-lucide="arrow-up-right" class="w-5 h-5 text-taupe group-hover:text-espresso transition"></i>
+                    </div>
+                    <div class="mt-6">
+                        <span class="text-[10px] uppercase tracking-widest text-champagne font-semibold">Broadcast Media</span>
+                        <h3 class="font-editorial text-2xl font-semibold text-espresso mt-0.5">News 12 Feature</h3>
+                        <p class="text-xs text-taupe mt-1">Television segment highlighting fashion leadership & community entrepreneurship.</p>
+                    </div>
+                </a>
+
+                <!-- HubSpot Feature -->
+                <a href="https://www.google.com/search?q=Brenda+Gonzalez+StyledBYB+HubSpot" target="_blank" rel="noopener noreferrer" class="bg-white rounded-3xl p-6 border border-espresso/10 hover:border-champagne transition shadow-sm hover:shadow-lg flex flex-col justify-between group">
+                    <div class="flex items-center justify-between">
+                        <div class="px-3 py-1.5 rounded-xl bg-orange-600 text-white font-bold text-xs tracking-wider">
+                            HubSpot
+                        </div>
+                        <i data-lucide="arrow-up-right" class="w-5 h-5 text-taupe group-hover:text-espresso transition"></i>
+                    </div>
+                    <div class="mt-6">
+                        <span class="text-[10px] uppercase tracking-widest text-champagne font-semibold">Brand & Growth Spotlight</span>
+                        <h3 class="font-editorial text-2xl font-semibold text-espresso mt-0.5">HubSpot Feature</h3>
+                        <p class="text-xs text-taupe mt-1">Insights on personal branding, executive visibility & creative business positioning.</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+
+        <!-- Marketing & Brand Partnerships Banner -->
+        <div class="rounded-3xl bg-blushSoft/60 border border-blush p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="flex items-start sm:items-center gap-4">
+                <div class="w-12 h-12 rounded-2xl bg-espresso text-champagne flex items-center justify-center shrink-0">
+                    <i data-lucide="megaphone" class="w-6 h-6"></i>
+                </div>
+                <div>
+                    <span class="text-[11px] uppercase tracking-widest font-bold text-champagne">Marketing & Strategic Brand Partnerships</span>
+                    <h3 class="font-editorial text-2xl sm:text-3xl font-semibold text-espresso">Collaborate with StyledBYB Marketing & Creative Direction</h3>
+                    <p class="text-xs sm:text-sm text-charcoal/80 mt-1">
+                        For campaign creative direction, brand positioning, media appearances, and sponsored leadership activations.
+                    </p>
+                </div>
+            </div>
+            <div class="flex items-center gap-3 shrink-0 w-full md:w-auto">
+                <button onclick="openBookingModal('Marketing & Brand Partnership')" class="w-full md:w-auto px-6 py-3.5 rounded-full bg-espresso text-alabaster text-xs font-semibold uppercase tracking-widest hover:bg-charcoal transition">
+                    Marketing & Media Inquiry
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- MEET THE EXPERT — ABOUT BRENDA GONZALEZ (NEAR THE END AS REQUESTED) -->
+    <section id="about-brenda" class="py-20 lg:py-28 bg-ivory border-t border-espresso/10 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="bg-white rounded-[2.25rem] p-8 sm:p-12 lg:p-16 border border-espresso/10 shadow-xl">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                    <!-- Portrait Column -->
+                    <div class="lg:col-span-5">
+                        <div class="relative">
+                            <div class="rounded-[1.75rem] overflow-hidden border border-espresso/15 shadow-lg bg-alabaster">
+                                <img
+                                    src="Screenshot 2026-12-02 at 12.41.32 PM.png"
+                                    onerror="this.onerror=null; this.src='https://placehold.co/640x780/F3EFEA/1A1817?text=Brenda+Gonzalez';"
+                                    alt="Brenda Gonzalez — Executive Presence Consultant and TEDx Speaker"
+                                    class="w-full h-[460px] sm:h-[540px] object-cover object-top"
+                                >
+                            </div>
+                            <!-- Credentials Badges -->
+                            <div class="mt-4 grid grid-cols-2 gap-3">
+                                <div class="p-3.5 rounded-2xl bg-alabaster border border-espresso/10 text-center">
+                                    <p class="font-editorial text-xl font-bold text-espresso">TEDx Speaker</p>
+                                    <p class="text-[11px] text-taupe">Executive Presence Authority</p>
+                                </div>
+                                <div class="p-3.5 rounded-2xl bg-alabaster border border-espresso/10 text-center">
+                                    <p class="font-editorial text-xl font-bold text-espresso">NYFW Producer</p>
+                                    <p class="text-[11px] text-taupe">500+ Live Audience</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Exact Biography Copy Column -->
+                    <div class="lg:col-span-7 space-y-6">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-[0.24em] text-champagne block mb-2">Meet the Expert</span>
+                            <h2 class="font-editorial text-4xl sm:text-5xl font-semibold text-espresso leading-tight">
+                                Bringing Structure to Executive Presence
+                            </h2>
+                        </div>
+
+                        <div class="space-y-4 text-sm sm:text-base text-charcoal/90 leading-relaxed">
+                            <p>
+                                Brenda Gonzalez is an Executive Presence Consultant and TEDx Speaker who partners with organizations to develop leaders who are not only high-performing but unmistakably ready for the next level. Her work elevates executive presence from an abstract concept into a defined and intentional standard. By integrating image consulting, leadership development, and talent strategy, she helps companies bring clarity and consistency to how leadership is recognized and advanced.
+                            </p>
+                            <p>
+                                Through private advisory, corporate workshops, keynote speaking, and multi-session engagements, Brenda equips professionals to refine how they are perceived in high-stakes environments. The result is greater visibility, stronger influence, and a presence that aligns with leadership expectations at the highest levels.
+                            </p>
+                            <p>
+                                Her background spans personal image consulting, brand strategy, and creative direction, including producing a New York Fashion Week show for an audience of over 500. This dual perspective allows her to merge aesthetic precision with business impact.
+                            </p>
+                            <p>
+                                Brenda’s work is trusted by organizations that understand leadership is not only about performance but about how that performance is seen, interpreted, and remembered.
+                            </p>
+                        </div>
+
+                        <!-- Editorial Signature & Direct Links -->
+                        <div class="pt-4 border-t border-espresso/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                            <div>
+                                <p class="font-editorial italic text-3xl font-semibold text-espresso">Brenda Gonzalez</p>
+                                <p class="text-xs text-taupe uppercase tracking-widest mt-0.5">Founder, StyledBYB</p>
+                            </div>
+                            <div class="flex flex-wrap items-center gap-3">
+                                <a href="https://styledbyb.net/" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-full bg-espresso text-alabaster text-xs font-semibold uppercase tracking-wider hover:bg-charcoal transition">
+                                    Visit styledbyb.net
+                                </a>
+                                <button onclick="openBookingModal('One-on-One Image Consulting')" class="px-5 py-2.5 rounded-full border border-champagne text-espresso text-xs font-semibold uppercase tracking-wider hover:bg-champagne hover:text-white transition">
+                                    Work With Brenda
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-espresso text-alabaster py-14 px-4 sm:px-6 lg:px-8 border-t border-champagne/25">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
+            <div>
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-full bg-champagne text-espresso flex items-center justify-center font-editorial text-xl font-bold">B</div>
+                    <span class="font-editorial text-3xl font-bold tracking-tight">StyledBYB</span>
+                </div>
+                <p class="text-xs text-alabaster/70 mt-2 max-w-md">
+                    Bringing Structure to Executive Presence — One-on-One Image Consulting, Corporate Programming, Keynote Speaking & Fashion Entrepreneurship Programming.
+                </p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-5 text-xs text-alabaster/80">
+                <a href="https://styledbyb.net/" target="_blank" rel="noopener noreferrer" class="hover:text-champagne transition">Website</a>
+                <a href="https://www.instagram.com/styledbyb/" target="_blank" rel="noopener noreferrer" class="hover:text-champagne transition">Instagram</a>
+                <a href="https://www.youtube.com/results?search_query=Brenda+Gonzalez+StyledBYB+TEDx" target="_blank" rel="noopener noreferrer" class="hover:text-champagne transition">YouTube</a>
+                <a href="https://www.google.com/search?q=Brenda+Gonzalez+StyledBYB+News+12" target="_blank" rel="noopener noreferrer" class="hover:text-champagne transition">News 12</a>
+                <a href="https://www.google.com/search?q=Brenda+Gonzalez+StyledBYB+HubSpot" target="_blank" rel="noopener noreferrer" class="hover:text-champagne transition">HubSpot</a>
+                <button onclick="openBookingModal('Marketing & Brand Partnership')" class="hover:text-champagne transition">Marketing</button>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto mt-8 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between text-[11px] text-alabaster/50 gap-2">
+            <p>© 2026 StyledBYB by Brenda Gonzalez. All rights reserved.</p>
+            <p>Executive Presence • Image Architecture • TEDx Speaking</p>
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- FLOATING AI CHATBOT WIDGET (STYLED BY B AI CONCIERGE)                 -->
+    <!-- ===================================================================== -->
+    <div class="fixed bottom-5 right-5 z-50">
+        <!-- Collapsed Floating Button -->
+        <button id="chat-launcher-btn" onclick="toggleChatDrawer(true)" class="animate-pulse-soft flex items-center gap-3 px-5 py-3.5 rounded-full bg-espresso text-alabaster shadow-2xl border border-champagne/60 hover:bg-charcoal transition group">
+            <div class="w-8 h-8 rounded-full bg-champagne text-espresso flex items-center justify-center">
+                <i data-lucide="sparkles" class="w-4 h-4"></i>
+            </div>
+            <div class="text-left">
+                <span class="block text-xs font-bold tracking-wide text-white">StyledBYB AI Concierge</span>
+                <span class="block text-[10px] text-champagneLight">Ask about services, TEDx & bookings</span>
+            </div>
+        </button>
+
+        <!-- Expanded Chatbox Drawer -->
+        <div id="chat-drawer" class="hidden w-[92vw] sm:w-[410px] h-[560px] max-h-[82vh] bg-alabaster rounded-3xl shadow-2xl border border-espresso/15 flex flex-col overflow-hidden">
+            <!-- Chat Header -->
+            <div class="bg-espresso text-alabaster px-5 py-4 flex items-center justify-between border-b border-champagne/30">
+                <div class="flex items-center gap-3">
+                    <img
+                        src="Screenshot 2026-12-02 at 12.41.32 PM.png"
+                        onerror="this.onerror=null; this.src='https://placehold.co/80x80/B8925A/1A1817?text=BG';"
+                        alt="Brenda Gonzalez AI Concierge"
+                        class="w-10 h-10 rounded-full object-cover object-top border border-champagne"
+                    >
+                    <div>
+                        <h4 class="font-editorial text-xl font-bold text-white leading-none">StyledBYB AI</h4>
+                        <span class="text-[11px] text-champagneLight flex items-center gap-1 mt-1">
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                            <span>Client & Speaking Assistant</span>
+                        </span>
+                    </div>
+                </div>
+                <button onclick="toggleChatDrawer(false)" class="p-2 rounded-full hover:bg-white/10 text-alabaster/80 hover:text-white transition" aria-label="Close chat">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Chat Messages Feed -->
+            <div id="chat-messages" class="flex-1 overflow-y-auto p-4 space-y-3.5 bg-alabaster">
+                <!-- Welcome Message -->
+                <div class="flex items-start gap-2.5">
+                    <div class="w-7 h-7 rounded-full bg-espresso text-champagne flex items-center justify-center text-xs font-editorial font-bold shrink-0 mt-0.5">B</div>
+                    <div class="bg-white border border-espresso/10 rounded-2xl rounded-tl-none p-3.5 text-xs text-charcoal leading-relaxed shadow-sm">
+                        Welcome to <strong class="text-espresso">StyledBYB</strong>. I am Brenda Gonzalez’s virtual concierge. How may I assist you today with <span class="text-champagne font-medium">One-on-One Image Consulting</span>, <span class="text-champagne font-medium">Corporate Programming</span>, <span class="text-champagne font-medium">Keynote / TEDx updates</span>, or <span class="text-champagne font-medium">Fashion Entrepreneurship Programming</span>?
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Prompt Chips -->
+            <div class="px-4 py-2 bg-ivory border-t border-espresso/10 flex items-center gap-1.5 overflow-x-auto">
+                <button onclick="sendQuickPrompt('What is Fashion Entrepreneurship Programming?')" class="shrink-0 px-3 py-1 rounded-full bg-white border border-espresso/15 text-[11px] font-medium text-espresso hover:border-champagne transition">
+                    Fashion Entrepreneurship
+                </button>
+                <button onclick="sendQuickPrompt('Show upcoming TEDx talks & speaking events')" class="shrink-0 px-3 py-1 rounded-full bg-white border border-espresso/15 text-[11px] font-medium text-espresso hover:border-champagne transition">
+                    TEDx Updates
+                </button>
+                <button onclick="sendQuickPrompt('How do I book One-on-One Image Consulting?')" class="shrink-0 px-3 py-1 rounded-full bg-white border border-espresso/15 text-[11px] font-medium text-espresso hover:border-champagne transition">
+                    1-on-1 Consulting
+                </button>
+                <button onclick="sendQuickPrompt('Tell me about Brenda Gonzalez')" class="shrink-0 px-3 py-1 rounded-full bg-white border border-espresso/15 text-[11px] font-medium text-espresso hover:border-champagne transition">
+                    About Brenda
+                </button>
+            </div>
+
+            <!-- Chat Input Form -->
+            <form id="chat-form" onsubmit="handleChatSubmit(event)" class="p-3 bg-white border-t border-espresso/10 flex items-center gap-2">
+                <input
+                    id="chat-input"
+                    type="text"
+                    placeholder="Ask about services, speaking, or styling..."
+                    class="flex-1 text-xs bg-alabaster border border-espresso/15 rounded-full px-4 py-2.5 text-espresso focus:outline-none focus:border-champagne"
+                    required
+                >
+                <button type="submit" id="chat-send-btn" class="w-9 h-9 rounded-full bg-espresso text-champagne flex items-center justify-center hover:bg-charcoal transition shrink-0" aria-label="Send message">
+                    <i data-lucide="send" class="w-4 h-4"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 1: ADD CALENDAR EVENT / TEDx UPDATE / CLIENT BOOKING            -->
+    <!-- ===================================================================== -->
+    <div id="event-modal" class="hidden fixed inset-0 z-50 bg-espresso/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-alabaster rounded-3xl max-w-lg w-full p-6 sm:p-8 border border-espresso/15 shadow-2xl relative max-h-[90vh] overflow-y-auto">
+            <button onclick="closeEventModal()" class="absolute top-5 right-5 p-2 rounded-full hover:bg-ivory text-taupe hover:text-espresso">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+
+            <span class="text-[11px] font-bold uppercase tracking-widest text-champagne">StyledBYB Interactive Schedule</span>
+            <h3 id="event-modal-title" class="font-editorial text-3xl font-bold text-espresso mt-1">Schedule Session or Post Event</h3>
+            <p class="text-xs text-taupe mt-1 mb-5">Clients can request consultations or RSVP; Brenda can post TEDx updates and speaking dates.</p>
+
+            <form id="event-form" onsubmit="saveCalendarEvent(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold text-espresso mb-1">Event / Session Title</label>
+                    <input id="ev-title" type="text" placeholder="e.g., 1-on-1 Executive Image Consultation or TEDx Talk" required class="w-full px-4 py-2.5 rounded-xl bg-white border border-espresso/15 text-xs text-espresso focus:outline-none focus:border-champagne">
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-espresso mb-1">Category</label>
+                        <select id="ev-category" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-espresso/15 text-xs text-espresso focus:outline-none focus:border-champagne">
+                            <option value="consulting">One-on-One Image Consulting</option>
+                            <option value="tedx">TEDx & Keynote Speaking</option>
+                            <option value="workshop">Corporate / Fashion Entrepreneurship</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-espresso mb-1">Date</label>
+                        <input id="ev-date" type="date" required class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-espresso/15 text-xs text-espresso focus:outline-none focus:border-champagne">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-espresso mb-1">Time & Format</label>
+                        <input id="ev-time" type="text" value="11:00 AM EST • Virtual / NYC" required class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-espresso/15 text-xs text-espresso focus:outline-none focus:border-champagne">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-espresso mb-1">Your Name / Organization</label>
+                        <input id="ev-host" type="text" placeholder="Client or Brenda Gonzalez" required class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-espresso/15 text-xs text-espresso focus:outline-none focus:border-champagne">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-espresso mb-1">Notes / Agenda / TEDx Update Details</label>
+                    <textarea id="ev-notes" rows="3" placeholder="Share goals, speaking venue details, or wardrobe objectives..." class="w-full px-4 py-2.5 rounded-xl bg-white border border-espresso/15 text-xs text-espresso focus:outline-none focus:border-champagne"></textarea>
+                </div>
+
+                <div class="pt-2 flex items-center justify-end gap-3">
+                    <button type="button" onclick="closeEventModal()" class="px-5 py-2.5 rounded-full border border-espresso/15 text-xs font-semibold text-charcoal hover:bg-ivory">
+                        Cancel
+                    </button>
+                    <button type="submit" class="px-6 py-2.5 rounded-full bg-espresso text-alabaster text-xs font-semibold uppercase tracking-wider hover:bg-charcoal transition shadow">
+                        Confirm & Add to Calendar
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 2: YOUTUBE FEATURE REEL PREVIEW                                 -->
+    <!-- ===================================================================== -->
+    <div id="video-modal" class="hidden fixed inset-0 z-50 bg-espresso/80 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="bg-espresso text-alabaster rounded-3xl max-w-2xl w-full overflow-hidden border border-champagne/40 shadow-2xl">
+            <div class="px-6 py-4 flex items-center justify-between border-b border-white/10">
+                <div class="flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-red-600"></span>
+                    <span class="font-editorial text-xl font-semibold">StyledBYB Media & Keynote Spotlight</span>
+                </div>
+                <button onclick="closeVideoModal()" class="p-1.5 rounded-full hover:bg-white/10 text-alabaster">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div class="p-6 sm:p-8 space-y-5">
+                <div class="relative rounded-2xl overflow-hidden border border-white/15 aspect-video bg-charcoal flex items-center justify-center">
+                    <img
+                        src="Screenshot 2026-12-02 at 12.41.32 PM.png"
+                        onerror="this.onerror=null; this.src='https://placehold.co/800x450/1A1817/B8925A?text=Brenda+Gonzalez+Keynote';"
+                        alt="Brenda Gonzalez Spotlight"
+                        class="w-full h-full object-cover object-top opacity-45"
+                    >
+                    <div class="absolute inset-0 flex flex-col items-center justify-center text-center p-6">
+                        <span class="px-3 py-1 rounded-full bg-champagne text-espresso text-[10px] font-bold uppercase tracking-widest mb-3">Executive Presence & TEDx</span>
+                        <h4 class="font-editorial text-3xl sm:text-4xl font-bold text-white max-w-md">
+                            “Leadership is not only about performance—it is about how that performance is seen, interpreted, and remembered.”
+                        </h4>
+                        <p class="text-xs text-alabaster/80 mt-3">— Brenda Gonzalez, Founder of StyledBYB</p>
+                    </div>
+                </div>
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                    <p class="text-xs text-alabaster/75">Watch full interviews, TEDx talks, and NYFW show highlights on YouTube.</p>
+                    <a href="https://www.youtube.com/results?search_query=Brenda+Gonzalez+StyledBYB+TEDx" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-full bg-red-600 text-white text-xs font-semibold uppercase tracking-wider hover:bg-red-700 transition inline-flex items-center gap-2">
+                        <i data-lucide="youtube" class="w-4 h-4"></i>
+                        <span>Watch on YouTube</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- TOAST NOTIFICATION BANNER (NON-BLOCKING FEEDBACK)                     -->
+    <!-- ===================================================================== -->
+    <div id="toast-banner" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-espresso text-alabaster px-6 py-3 rounded-full shadow-2xl border border-champagne/50 text-xs font-medium flex items-center gap-2.5">
+        <i data-lucide="check-circle-2" class="w-4 h-4 text-champagne"></i>
+        <span id="toast-text">Event saved to StyledBYB Calendar.</span>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- APPLICATION LOGIC: CALENDAR, OWNER MODE, MODALS & GEMINI AI CONCIERGE -->
+    <!-- ===================================================================== -->
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // -------------------------------------------------------------------
+        // 1. CALENDAR STATE & SEEDED TEDx / STYLED BY B EVENTS (DEC 2026)
+        // -------------------------------------------------------------------
+        const STORAGE_KEY = 'styledbyb_calendar_events_v1';
+
+        const defaultEvents = [
+            {
+                id: 'ev-1',
+                title: 'TEDx Talk Update: Bringing Structure to Executive Presence',
+                category: 'tedx',
+                date: '2026-12-08',
+                time: '6:30 PM EST • Live & Streaming',
+                host: 'Brenda Gonzalez (TEDx Speaker)',
+                notes: 'Official TEDx talk update & live audience Q&A on elevating executive presence into an intentional leadership standard.',
+                rsvps: 42
+            },
+            {
+                id: 'ev-2',
+                title: '1-on-1 Executive Image Consulting Window',
+                category: 'consulting',
+                date: '2026-12-11',
+                time: '10:00 AM – 3:00 PM EST • Private Advisory',
+                host: 'Open Client Slot',
+                notes: 'Private wardrobe architecture, media positioning, and high-stakes executive image strategy.',
+                rsvps: 1
+            },
+            {
+                id: 'ev-3',
+                title: 'Fashion Entrepreneurship Programming: Brand & Market Positioning',
+                category: 'workshop',
+                date: '2026-12-15',
+                time: '1:00 PM EST • University & Emerging Creatives Cohort',
+                host: 'StyledBYB Academy',
+                notes: 'Bridging creativity and strategy: helping students turn ideas into viable fashion business concepts.',
+                rsvps: 28
+            },
+            {
+                id: 'ev-4',
+                title: 'Corporate Leadership Presence Intensive',
+                category: 'workshop',
+                date: '2026-12-18',
+                time: '9:30 AM EST • Executive Talent Strategy',
+                host: 'Corporate Partner Engagement',
+                notes: 'Multi-session leadership development workshop aligning visibility, perception, and advancement.',
+                rsvps: 19
+            },
+            {
+                id: 'ev-5',
+                title: '2027 Keynote & NYFW Creative Direction Preview',
+                category: 'tedx',
+                date: '2026-12-22',
+                time: '5:00 PM EST • Virtual Salon',
+                host: 'Brenda Gonzalez',
+                notes: 'Preview of 2027 speaking tour dates, press features, and executive brand partnerships.',
+                rsvps: 35
+            },
+            {
+                id: 'ev-6',
+                title: 'New Year Executive Wardrobe & Presence Audit',
+                category: 'consulting',
+                date: '2027-01-07',
+                time: '11:00 AM EST • NYC / Virtual',
+                host: 'Open Client Slot',
+                notes: 'Start Q1 2027 with an intentional, boardroom-ready visual identity.',
+                rsvps: 0
+            }
+        ];
+
+        let calendarEvents = [];
+        try {
+            const saved = localStorage.getItem(STORAGE_KEY);
+            calendarEvents = saved ? JSON.parse(saved) : [...defaultEvents];
+        } catch (e) {
+            calendarEvents = [...defaultEvents];
+        }
+
+        let currentYear = 2026;
+        let currentMonth = 11; // 0-indexed: 11 = December 2026
+        let selectedDateStr = '2026-12-08';
+        let activeFilter = 'all';
+        let ownerMode = false;
+
+        function persistEvents() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(calendarEvents));
+            } catch (e) {
+                // Ignore storage quota errors gracefully
+            }
+        }
+
+        function showToast(message) {
+            const banner = document.getElementById('toast-banner');
+            const text = document.getElementById('toast-text');
+            text.textContent = message;
+            banner.classList.remove('hidden');
+            setTimeout(() => {
+                banner.classList.add('hidden');
+            }, 3400);
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        function toggleOwnerMode() {
+            ownerMode = !ownerMode;
+            const btn = document.getElementById('owner-mode-btn');
+            const label = document.getElementById('owner-mode-label');
+            if (ownerMode) {
+                btn.classList.remove('bg-white', 'text-espresso');
+                btn.classList.add('bg-champagne', 'text-espresso', 'border-champagne');
+                label.textContent = 'Owner Mode: Active (Brenda)';
+                showToast('Owner Mode enabled: You can now post TEDx updates & delete calendar entries.');
+            } else {
+                btn.classList.add('bg-white', 'text-espresso');
+                btn.classList.remove('bg-champagne', 'border-champagne');
+                label.textContent = 'Owner Mode: Off';
+                showToast('Switched to Client View.');
+            }
+            renderEventsFeed();
+        }
+
+        function setCalendarFilter(filter) {
+            activeFilter = filter;
+            document.querySelectorAll('.cal-filter-btn').forEach(btn => {
+                if (btn.dataset.filter === filter) {
+                    btn.classList.remove('bg-white', 'text-espresso');
+                    btn.classList.add('bg-espresso', 'text-alabaster');
+                } else {
+                    btn.classList.add('bg-white', 'text-espresso');
+                    btn.classList.remove('bg-espresso', 'text-alabaster');
+                }
+            });
+            renderCalendarGrid();
+            renderEventsFeed();
+        }
+
+        function changeMonth(delta) {
+            currentMonth += delta;
+            if (currentMonth > 11) {
+                currentMonth = 0;
+                currentYear++;
+            } else if (currentMonth < 0) {
+                currentMonth = 11;
+                currentYear--;
+            }
+            renderCalendarGrid();
+        }
+
+        function resetToCurrentMonth() {
+            currentYear = 2026;
+            currentMonth = 11;
+            renderCalendarGrid();
+        }
+
+        function formatReadableDate(dateStr) {
+            const [y, m, d] = dateStr.split('-').map(Number);
+            const dateObj = new Date(y, m - 1, d);
+            return dateObj.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+        }
+
+        function renderCalendarGrid() {
+            const grid = document.getElementById('calendar-days-grid');
+            const title = document.getElementById('calendar-month-title');
+            const monthNames = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+            title.textContent = `${monthNames[currentMonth]} ${currentYear}`;
+
+            const firstDay = new Date(currentYear, currentMonth, 1).getDay();
+            const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
+
+            grid.innerHTML = '';
+
+            // Empty cells before month start
+            for (let i = 0; i < firstDay; i++) {
+                const empty = document.createElement('div');
+                empty.className = 'h-14 sm:h-16 rounded-2xl bg-alabaster/50';
+                grid.appendChild(empty);
+            }
+
+            // Day cells
+            for (let day = 1; day <= daysInMonth; day++) {
+                const mm = String(currentMonth + 1).padStart(2, '0');
+                const dd = String(day).padStart(2, '0');
+                const dateStr = `${currentYear}-${mm}-${dd}`;
+
+                const dayEvents = calendarEvents.filter(ev => {
+                    const matchesDate = ev.date === dateStr;
+                    const matchesFilter = activeFilter === 'all' || ev.category === activeFilter;
+                    return matchesDate && matchesFilter;
+                });
+
+                const isSelected = dateStr === selectedDateStr;
+                const cell = document.createElement('button');
+                cell.type = 'button';
+                cell.onclick = () => selectCalendarDate(dateStr);
+
+                cell.className = `h-14 sm:h-16 rounded-2xl p-1.5 sm:p-2 border text-left flex flex-col justify-between transition relative ${
+                    isSelected
+                        ? 'bg-espresso text-alabaster border-espresso shadow-md'
+                        : dayEvents.length > 0
+                        ? 'bg-blushSoft/45 border-champagne/50 hover:border-espresso text-espresso'
+                        : 'bg-alabaster border-espresso/10 hover:border-champagne text-charcoal'
+                }`;
+
+                // Event indicator dots
+                let dotsHtml = '';
+                if (dayEvents.length > 0) {
+                    dotsHtml = '<div class="flex items-center gap-1 flex-wrap">';
+                    dayEvents.slice(0, 3).forEach(ev => {
+                        const dotColor = ev.category === 'tedx'
+                            ? 'bg-red-500'
+                            : ev.category === 'consulting'
+                            ? 'bg-champagne'
+                            : 'bg-emerald-600';
+                        dotsHtml += `<span class="w-1.5 h-1.5 rounded-full ${dotColor}"></span>`;
+                    });
+                    dotsHtml += '</div>';
+                }
+
+                cell.innerHTML = `
+                    <span class="text-xs font-semibold">${day}</span>
+                    ${dotsHtml}
+                `;
+                grid.appendChild(cell);
+            }
+
+            updateSelectedDatePanel();
+        }
+
+        function selectCalendarDate(dateStr) {
+            selectedDateStr = dateStr;
+            renderCalendarGrid();
+        }
+
+        function updateSelectedDatePanel() {
+            const label = document.getElementById('selected-date-label');
+            const summary = document.getElementById('selected-date-summary');
+            label.textContent = formatReadableDate(selectedDateStr);
+
+            const matching = calendarEvents.filter(ev => ev.date === selectedDateStr);
+            if (matching.length === 0) {
+                summary.textContent = 'Available for 1-on-1 consulting requests or custom event scheduling.';
+            } else {
+                summary.textContent = matching.map(m => `${m.title} (${m.time})`).join(' • ');
+            }
+        }
+
+        function renderEventsFeed() {
+            const container = document.getElementById('events-feed-list');
+            const filtered = calendarEvents
+                .filter(ev => activeFilter === 'all' || ev.category === activeFilter)
+                .sort((a, b) => a.date.localeCompare(b.date));
+
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="bg-white rounded-2xl p-6 border border-espresso/10 text-center text-xs text-taupe">
+                        No events under this filter yet. Click "Add Event / Book Date" to schedule one.
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = filtered.map(ev => {
+                const badgeStyle = ev.category === 'tedx'
+                    ? 'bg-red-100 text-red-800 border-red-200'
+                    : ev.category === 'consulting'
+                    ? 'bg-amber-100 text-amber-900 border-amber-200'
+                    : 'bg-emerald-100 text-emerald-900 border-emerald-200';
+
+                const badgeLabel = ev.category === 'tedx'
+                    ? 'TEDx & Keynote'
+                    : ev.category === 'consulting'
+                    ? '1-on-1 Consulting'
+                    : 'Program / Workshop';
+
+                return `
+                    <div class="bg-white rounded-2xl p-5 border border-espresso/10 hover:border-champagne transition shadow-sm">
+                        <div class="flex items-center justify-between gap-2 mb-2">
+                            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider border ${badgeStyle}">
+                                ${badgeLabel}
+                            </span>
+                            <span class="text-xs font-semibold text-champagne">${formatReadableDate(ev.date)}</span>
+                        </div>
+                        <h5 class="font-editorial text-xl font-bold text-espresso leading-snug">${ev.title}</h5>
+                        <p class="text-[11px] text-taupe mt-1">${ev.time} • <span class="text-charcoal font-medium">${ev.host}</span></p>
+                        <p class="text-xs text-charcoal/80 mt-2 leading-relaxed">${ev.notes}</p>
+                        <div class="mt-4 pt-3 border-t border-espresso/10 flex items-center justify-between">
+                            <button onclick="rsvpToEvent('${ev.id}')" class="text-xs font-semibold text-espresso hover:text-champagne flex items-center gap-1.5 transition">
+                                <i data-lucide="calendar-check" class="w-3.5 h-3.5 text-champagne"></i>
+                                <span>RSVP / Reserve (${ev.rsvps || 0} confirmed)</span>
+                            </button>
+                            ${ownerMode ? `
+                                <button onclick="deleteEvent('${ev.id}')" class="text-xs text-red-600 hover:underline font-medium">
+                                    Remove
+                                </button>
+                            ` : ''}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            lucide.createIcons();
+        }
+
+        function rsvpToEvent(id) {
+            const target = calendarEvents.find(e => e.id === id);
+            if (!target) return;
+            target.rsvps = (target.rsvps || 0) + 1;
+            persistEvents();
+            renderEventsFeed();
+            showToast(`Confirmed! Your RSVP/interest is logged for "${target.title}".`);
+        }
+
+        function deleteEvent(id) {
+            calendarEvents = calendarEvents.filter(e => e.id !== id);
+            persistEvents();
+            renderCalendarGrid();
+            renderEventsFeed();
+            showToast('Calendar item removed.');
+        }
+
+        // -------------------------------------------------------------------
+        // 2. BOOKING & EVENT CREATOR MODALS
+        // -------------------------------------------------------------------
+        function openEventCreatorModal(prefillDate = null) {
+            const modal = document.getElementById('event-modal');
+            document.getElementById('ev-date').value = prefillDate || selectedDateStr || '2026-12-12';
+            document.getElementById('event-modal-title').textContent = ownerMode
+                ? 'Post TEDx Update or Open Calendar Slot'
+                : 'Request Consultation or Add Event';
+            modal.classList.remove('hidden');
+        }
+
+        function openBookingModal(serviceName) {
+            const modal = document.getElementById('event-modal');
+            document.getElementById('ev-title').value = `${serviceName} Inquiry`;
+            document.getElementById('ev-date').value = selectedDateStr || '2026-12-12';
+
+            const catSelect = document.getElementById('ev-category');
+            if (serviceName.toLowerCase().includes('keynote')) {
+                catSelect.value = 'tedx';
+            } else if (serviceName.toLowerCase().includes('image')) {
+                catSelect.value = 'consulting';
+            } else {
+                catSelect.value = 'workshop';
+            }
+            modal.classList.remove('hidden');
+        }
+
+        function closeEventModal() {
+            document.getElementById('event-modal').classList.add('hidden');
+        }
+
+        function saveCalendarEvent(e) {
+            e.preventDefault();
+            const title = document.getElementById('ev-title').value.trim();
+            const category = document.getElementById('ev-category').value;
+            const date = document.getElementById('ev-date').value;
+            const time = document.getElementById('ev-time').value.trim();
+            const host = document.getElementById('ev-host').value.trim();
+            const notes = document.getElementById('ev-notes').value.trim() || 'Scheduled via StyledBYB Client & Speaker Portal.';
+
+            const newEvent = {
+                id: 'ev-' + Date.now(),
+                title,
+                category,
+                date,
+                time,
+                host,
+                notes,
+                rsvps: 1
+            };
+
+            calendarEvents.push(newEvent);
+            persistEvents();
+
+            // Jump calendar view to that month
+            const [y, m] = date.split('-').map(Number);
+            currentYear = y;
+            currentMonth = m - 1;
+            selectedDateStr = date;
+
+            renderCalendarGrid();
+            renderEventsFeed();
+            closeEventModal();
+            document.getElementById('event-form').reset();
+            showToast(`Added "${title}" to the StyledBYB Calendar.`);
+        }
+
+        function openVideoModal() {
+            document.getElementById('video-modal').classList.remove('hidden');
+        }
+
+        function closeVideoModal() {
+            document.getElementById('video-modal').classList.add('hidden');
+        }
+
+        // -------------------------------------------------------------------
+        // 3. STYLED BY B AI CONCIERGE (GEMINI API INTEGRATION)
+        // -------------------------------------------------------------------
+        const chatHistory = [];
+
+        function toggleChatDrawer(open) {
+            const drawer = document.getElementById('chat-drawer');
+            const launcher = document.getElementById('chat-launcher-btn');
+            if (open) {
+                drawer.classList.remove('hidden');
+                launcher.classList.add('hidden');
+                document.getElementById('chat-input').focus();
+            } else {
+                drawer.classList.add('hidden');
+                launcher.classList.remove('hidden');
+            }
+        }
+
+        function askAIAbout(promptText) {
+            toggleChatDrawer(true);
+            sendQuickPrompt(promptText);
+        }
+
+        function sendQuickPrompt(text) {
+            const input = document.getElementById('chat-input');
+            input.value = text;
+            handleChatSubmit(new Event('submit'));
+        }
+
+        function appendChatBubble(role, text) {
+            const container = document.getElementById('chat-messages');
+            const wrapper = document.createElement('div');
+
+            if (role === 'user') {
+                wrapper.className = 'flex justify-end';
+                wrapper.innerHTML = `
+                    <div class="bg-espresso text-alabaster rounded-2xl rounded-tr-none px-4 py-3 text-xs max-w-[82%] leading-relaxed shadow-sm">
+                        ${escapeHtml(text)}
+                    </div>
+                `;
+            } else {
+                wrapper.className = 'flex items-start gap-2.5';
+                wrapper.innerHTML = `
+                    <div class="w-7 h-7 rounded-full bg-espresso text-champagne flex items-center justify-center text-xs font-editorial font-bold shrink-0 mt-0.5">B</div>
+                    <div class="bg-white border border-espresso/10 rounded-2xl rounded-tl-none p-3.5 text-xs text-charcoal max-w-[85%] leading-relaxed shadow-sm space-y-1.5">
+                        ${formatAssistantText(text)}
+                    </div>
+                `;
+            }
+
+            container.appendChild(wrapper);
+            container.scrollTop = container.scrollHeight;
+            return wrapper;
+        }
+
+        function escapeHtml(str) {
+            const div = document.createElement('div');
+            div.textContent = str;
+            return div.innerHTML;
+        }
+
+        function formatAssistantText(text) {
+            // Clean markdown bold and line breaks for crisp editorial chat display
+            const escaped = escapeHtml(text);
+            return escaped
+                .replace(/\*\*(.*?)\*\*/g, '<strong class="text-espresso font-semibold">$1</strong>')
+                .replace(/\n\n/g, '</p><p>')
+                .replace(/\n- /g, '<br>• ')
+                .replace(/\n/g, '<br>');
+        }
+
+        async function handleChatSubmit(e) {
+            e.preventDefault();
+            const input = document.getElementById('chat-input');
+            const userText = input.value.trim();
+            if (!userText) return;
+
+            input.value = '';
+            appendChatBubble('user', userText);
+
+            // Show typing indicator
+            const container = document.getElementById('chat-messages');
+            const typingEl = document.createElement('div');
+            typingEl.className = 'flex items-start gap-2.5';
+            typingEl.innerHTML = `
+                <div class="w-7 h-7 rounded-full bg-espresso text-champagne flex items-center justify-center text-xs font-editorial font-bold shrink-0">B</div>
+                <div class="bg-white border border-espresso/10 rounded-2xl px-4 py-3 text-xs text-taupe italic">
+                    StyledBYB Concierge is composing a response...
+                </div>
+            `;
+            container.appendChild(typingEl);
+            container.scrollTop = container.scrollHeight;
+
+            // Build dynamic calendar summary so the AI knows real-time events
+            const upcomingSummary = calendarEvents
+                .map(ev => `- ${ev.date}: ${ev.title} (${ev.time})`)
+                .join('\n');
+
+            const systemPrompt = `You are the official StyledBYB AI Concierge representing Brenda Gonzalez, Executive Presence Consultant, TEDx Speaker, and Founder of StyledBYB (https://styledbyb.net/).
+Tone: Warm, poised, authoritative, luxury editorial, encouraging, and concise.
+
+KEY KNOWLEDGE BASE:
+1. Founder Bio: Brenda Gonzalez is an Executive Presence Consultant and TEDx Speaker who partners with organizations to develop leaders who are not only high-performing but unmistakably ready for the next level. Her work elevates executive presence from an abstract concept into a defined and intentional standard by integrating image consulting, leadership development, and talent strategy. Her background spans personal image consulting, brand strategy, and creative direction, including producing a New York Fashion Week (NYFW) show for an audience of over 500.
+2. Four Signature Pillars:
+   - One-on-One Image Consulting: Private executive wardrobe architecture, personal branding, high-stakes visibility, and tailored image strategy.
+   - Corporate Programming: Leadership development workshops, executive presence standards, and talent strategy alignment for organizations.
+   - Keynote Speaking: High-impact TEDx-caliber keynotes on executive presence, perception, and leadership visibility.
+   - Fashion Entrepreneurship Programming: Designed to help students and emerging creatives turn their ideas into clear, viable business concepts—bridging creativity and strategy by teaching how to build a brand that is visually compelling and positioned for growth. Participants gain: (1) A clear understanding of how to build and position a fashion brand, (2) Tools to translate creativity into business opportunities, (3) Confidence in presenting their ideas and identity, (4) Insight into how image and perception influence success.
+3. Media & Official Links: Website (https://styledbyb.net/), Instagram (@styledbyb), YouTube, News 12, HubSpot, and Marketing Partnerships.
+4. Current Calendar & TEDx Updates:
+${upcomingSummary}
+
+Guide clients clearly and invite them to use the interactive Calendar on the page to RSVP or book a session.`;
+
+            chatHistory.push({ role: 'user', parts: [{ text: userText }] });
+
+            try {
+                const reply = await callGeminiWithBackoff(systemPrompt, chatHistory);
+                typingEl.remove();
+                appendChatBubble('model', reply);
+                chatHistory.push({ role: 'model', parts: [{ text: reply }] });
+            } catch (err) {
+                typingEl.remove();
+                const fallback = getLocalFallbackResponse(userText);
+                appendChatBubble('model', fallback);
+            }
+        }
+
+        async function callGeminiWithBackoff(systemInstructionText, contentsHistory) {
+            const apiKey = "";
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+            const payload = {
+                contents: contentsHistory,
+                systemInstruction: {
+                    parts: [{ text: systemInstructionText }]
+                }
+            };
+
+            const delays = [1000, 2000, 4000];
+            for (let attempt = 0; attempt <= delays.length; attempt++) {
+                try {
+                    const response = await fetch(apiUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+                    const result = await response.json();
+                    const text = result?.candidates?.[0]?.content?.parts?.[0]?.text;
+                    if (text) return text;
+                    throw new Error('Empty response');
+                } catch (error) {
+                    if (attempt === delays.length) throw error;
+                    await new Promise(res => setTimeout(res, delays[attempt]));
+                }
+            }
+        }
+
+        function getLocalFallbackResponse(query) {
+            const q = query.toLowerCase();
+            if (q.includes('fashion') || q.includes('entrepreneur')) {
+                return "**Fashion Entrepreneurship Programming** bridges creativity and strategy for students and emerging creatives. Participants gain:\n- A clear understanding of how to build and position a fashion brand\n- Tools to translate creativity into business opportunities\n- Confidence in presenting their ideas and identity\n- Insight into how image and perception influence success\n\nYou can request a cohort date directly in our Calendar section!";
+            }
+            if (q.includes('tedx') || q.includes('speak') || q.includes('event') || q.includes('calendar')) {
+                return "Brenda Gonzalez is actively sharing **TEDx updates** and keynote dates on the StyledBYB Calendar—including her signature talk *Bringing Structure to Executive Presence*. Scroll to the **Calendar & TEDx Updates** section to RSVP or reserve a speaking date.";
+            }
+            if (q.includes('brenda') || q.includes('about') || q.includes('who')) {
+                return "**Brenda Gonzalez** is an Executive Presence Consultant, TEDx Speaker, and creative director who produced a New York Fashion Week show for over 500 guests. Visit **styledbyb.net** or click **Reserve a Consultation** to work directly with her.";
+            }
+            return "StyledBYB offers **One-on-One Image Consulting**, **Corporate Programming**, **Keynote Speaking**, and **Fashion Entrepreneurship Programming**. Click **Book Session** or select any date on our interactive calendar to get started.";
+        }
+
+        // Initial Render
+        renderCalendarGrid();
+        renderEventsFeed();
+    </script>
+</body>
+</html>
