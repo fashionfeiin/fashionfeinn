@@ -5,6 +5,7 @@ const products = [
     category: 'sweatsuits',
     price: 100,
     tag: 'SIGNATURE SET',
+    image: 'black-ff-suit.png',
     desc: 'Jet-black 500gsm cropped full-zip hoodie & wide flared sweatpants with crisp white FF script.',
     layout: 'stacked',
     baseColor: '#171718',
@@ -17,6 +18,7 @@ const products = [
     category: 'sweatsuits',
     price: 100,
     tag: 'WASHED ARCHIVE',
+    image: 'pink-ff-suit.png',
     desc: 'Sun-faded washed rose full-zip hoodie & raw-hem flared sweatpants with cream FF embroidery.',
     layout: 'side-by-side',
     baseColor: '#C86D87',
@@ -29,6 +31,7 @@ const products = [
     category: 'sweatsuits',
     price: 100,
     tag: 'WASHED ARCHIVE',
+    image: 'green-ff-suit.png',
     desc: 'Vintage washed pine full-zip hoodie & flared sweatpants with tonal forest FF embroidery.',
     layout: 'side-by-side',
     baseColor: '#4B6B52',
@@ -39,7 +42,7 @@ const products = [
     id: 'espresso-ff-sweatpants',
     name: 'Espresso FF Flared Sweatpants',
     category: 'sweatpants',
-    price: 50,
+    price: 98,
     tag: 'BOTTOMS',
     desc: 'Heavyweight roast-brown cotton fleece with raw-edge flared leg opening and left-thigh FF crest.',
     layout: 'pants-only',
@@ -49,9 +52,9 @@ const products = [
   },
   {
     id: 'alabaster-ff-sweater',
-    name: 'Alabaster FF Baggy Zip Sweater',
-    category: 'sweater',
-    price: 50,
+    name: 'Alabaster FF Boxy Zip Sweater',
+    category: 'sweaters',
+    price: 112,
     tag: 'TOPS',
     desc: 'Warm off-white heavyweight fleece zip sweater with espresso brown FF chest embroidery.',
     layout: 'hoodie-only',
@@ -62,8 +65,8 @@ const products = [
   {
     id: 'mocha-ff-sweater',
     name: 'Mocha Wash FF Zip Hoodie',
-    category: 'sweater',
-    price: 50,
+    category: 'sweaters',
+    price: 115,
     tag: 'TOPS',
     desc: 'Pigment-dyed warm mocha fleece hoodie with drop shoulders and tonal cream FF script.',
     layout: 'hoodie-only',
@@ -78,7 +81,6 @@ let cart = [];
 const selectedSizes = {};
 products.forEach(p => { selectedSizes[p.id] = 'M'; });
 
-/* Renders bespoke flat-lay vector artwork matching the exact FF suit layouts */
 function createGarmentSVG(item) {
   const uid = item.id;
   const defs = `
@@ -91,18 +93,15 @@ function createGarmentSVG(item) {
   `;
 
   if (item.layout === 'stacked') {
-    // Stacked vertical layout matching the Black FF Suit reference
     return `
       <svg class="garment-svg" viewBox="0 0 260 280" xmlns="http://www.w3.org/2000/svg">
         ${defs}
-        <!-- Hoodie (Top) -->
         <g transform="translate(55, 8)">
           <path d="M55,14 C55,2 95,2 95,14 L102,32 L48,32 Z" fill="${item.baseColor}" />
           <path d="M48,30 L102,30 L134,58 L122,102 L106,96 L104,116 L46,116 L44,96 L28,102 L16,58 Z" fill="url(#wash-${uid})" />
           <line x1="75" y1="30" x2="75" y2="116" stroke="#555" stroke-width="1.4" />
           <text x="83" y="64" fill="${item.logoColor}" font-family="'Cormorant Garamond', serif" font-style="italic" font-weight="700" font-size="16">FF</text>
         </g>
-        <!-- Flared Sweatpants (Bottom) -->
         <g transform="translate(55, 130)">
           <path d="M50,0 L100,0 L118,136 L86,136 L75,54 L64,136 L32,136 Z" fill="url(#wash-${uid})" />
           <line x1="71" y1="4" x2="70" y2="18" stroke="#666" stroke-width="1.2" />
@@ -114,18 +113,15 @@ function createGarmentSVG(item) {
   }
 
   if (item.layout === 'side-by-side') {
-    // Side-by-side flat-lay matching the Pink & Green FF Suit references
     return `
       <svg class="garment-svg" viewBox="0 0 340 220" xmlns="http://www.w3.org/2000/svg">
         ${defs}
-        <!-- Left: Washed Full-Zip Hoodie -->
         <g transform="translate(12, 22)">
           <path d="M56,12 C56,0 96,0 96,12 L104,34 L48,34 Z" fill="${item.baseColor}" />
           <path d="M48,32 L104,32 L144,76 L132,144 L112,138 L110,164 L42,164 L40,138 L20,144 L8,76 Z" fill="url(#wash-${uid})" />
           <line x1="76" y1="32" x2="76" y2="164" stroke="rgba(0,0,0,0.28)" stroke-width="1.5" />
           <text x="86" y="76" fill="${item.logoColor}" font-family="'Cormorant Garamond', serif" font-style="italic" font-weight="700" font-size="21">FF</text>
         </g>
-        <!-- Right: Raw-Hem Flared Sweatpants -->
         <g transform="translate(185, 16)">
           <path d="M36,4 L104,4 L126,184 L86,184 L70,74 L54,184 L14,184 Z" fill="url(#wash-${uid})" />
           <line x1="65" y1="8" x2="63" y2="24" stroke="rgba(0,0,0,0.3)" stroke-width="1.3" />
@@ -161,7 +157,13 @@ function createGarmentSVG(item) {
   `;
 }
 
-/* Render Products */
+function renderGarmentMedia(item) {
+  if (item.image) {
+    return `<img src="${item.image}" alt="${item.name}" class="garment-photo" onerror="this.outerHTML = createGarmentSVG(products.find(p => p.id === '${item.id}'));" />`;
+  }
+  return createGarmentSVG(item);
+}
+
 function renderProducts() {
   const grid = document.getElementById('productGrid');
   const heading = document.getElementById('collectionHeading');
@@ -182,7 +184,7 @@ function renderProducts() {
     <article class="product-card">
       <div class="garment-stage">
         <span class="garment-tag">${item.tag}</span>
-        ${createGarmentSVG(item)}
+        ${renderGarmentMedia(item)}
       </div>
       <div class="product-info">
         <div class="product-title-row">
@@ -233,7 +235,6 @@ function setCategory(category) {
   }
 }
 
-/* Cart Logic */
 function addToBag(productId) {
   const product = products.find(p => p.id === productId);
   const size = selectedSizes[productId];
@@ -269,7 +270,6 @@ function updateCartUI() {
   `).join('');
 }
 
-/* Drawers, Modal & Toast */
 const sideNav = document.getElementById('sideNav');
 const cartDrawer = document.getElementById('cartDrawer');
 const backdrop = document.getElementById('menuBackdrop');
@@ -296,7 +296,6 @@ document.getElementById('cartOpenBtn').addEventListener('click', () => {
 document.getElementById('cartCloseBtn').addEventListener('click', closeDrawers);
 backdrop.addEventListener('click', closeDrawers);
 
-/* Sign In Modal */
 function openSignIn() {
   closeDrawers();
   signInModal.classList.add('open');
@@ -316,7 +315,6 @@ document.getElementById('signInForm').addEventListener('submit', (e) => {
   showToast(`Welcome back to FF, ${email.split('@')[0]}`);
 });
 
-/* Category Navigation Listeners */
 document.querySelectorAll('[data-category]').forEach(btn => {
   btn.addEventListener('click', () => setCategory(btn.dataset.category));
 });
@@ -350,8 +348,5 @@ function showToast(message) {
   window.toastTimer = setTimeout(() => toast.classList.remove('show'), 2600);
 }
 
-/* Initial Render */
 renderProducts();
 updateCartUI();
-
-
