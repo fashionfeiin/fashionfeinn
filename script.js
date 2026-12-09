@@ -42,7 +42,7 @@ const products = [
     id: 'espresso-ff-sweatpants',
     name: 'Espresso FF Flared Sweatpants',
     category: 'sweatpants',
-    price: 98,
+    price: 50,
     tag: 'BOTTOMS',
     desc: 'Heavyweight roast-brown cotton fleece with raw-edge flared leg opening and left-thigh FF crest.',
     layout: 'pants-only',
@@ -54,7 +54,7 @@ const products = [
     id: 'alabaster-ff-sweater',
     name: 'Alabaster FF Boxy Zip Sweater',
     category: 'sweaters',
-    price: 112,
+    price: 50,
     tag: 'TOPS',
     desc: 'Warm off-white heavyweight fleece zip sweater with espresso brown FF chest embroidery.',
     layout: 'hoodie-only',
@@ -66,7 +66,7 @@ const products = [
     id: 'mocha-ff-sweater',
     name: 'Mocha Wash FF Zip Hoodie',
     category: 'sweaters',
-    price: 115,
+    price: 50,
     tag: 'TOPS',
     desc: 'Pigment-dyed warm mocha fleece hoodie with drop shoulders and tonal cream FF script.',
     layout: 'hoodie-only',
@@ -76,8 +76,8 @@ const products = [
   }
 ];
 
-let activeCategory = 'all';
-let cart = [];
+const activeCategory = document.body.dataset.page || 'all';
+let cart = JSON.parse(localStorage.getItem('ff_bag') || '[]');
 const selectedSizes = {};
 products.forEach(p => { selectedSizes[p.id] = 'M'; });
 
@@ -166,15 +166,7 @@ function renderGarmentMedia(item) {
 
 function renderProducts() {
   const grid = document.getElementById('productGrid');
-  const heading = document.getElementById('collectionHeading');
-
-  const categoryTitles = {
-    all: 'FF Heavyweight Fleece Collection',
-    sweatsuits: 'Signature FF Sweatsuits',
-    sweatpants: 'FF Flared Sweatpants',
-    sweaters: 'FF Heavyweight Sweaters'
-  };
-  heading.textContent = categoryTitles[activeCategory] || categoryTitles.all;
+  if (!grid) return;
 
   const filtered = activeCategory === 'all'
     ? products
@@ -214,37 +206,18 @@ function selectSize(productId, size) {
   renderProducts();
 }
 
-function setCategory(category) {
-  activeCategory = category;
-
-  document.querySelectorAll('.pill').forEach(btn => {
-    btn.classList.toggle('active', btn.dataset.category === category);
-  });
-
-  document.querySelectorAll('.drawer-item').forEach(btn => {
-    btn.classList.toggle('active', btn.dataset.category === category);
-  });
-
-  renderProducts();
-  closeDrawers();
-
-  if (category === 'all') {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  } else {
-    document.getElementById('collectionSection').scrollIntoView({ behavior: 'smooth' });
-  }
-}
-
 function addToBag(productId) {
   const product = products.find(p => p.id === productId);
   const size = selectedSizes[productId];
   cart.push({ ...product, size, cartUid: Date.now() + Math.random() });
+  localStorage.setItem('ff_bag', JSON.stringify(cart));
   updateCartUI();
   showToast(`Added ${product.name} (${size}) to bag`);
 }
 
 function removeFromBag(cartUid) {
   cart = cart.filter(item => item.cartUid !== cartUid);
+  localStorage.setItem('ff_bag', JSON.stringify(cart));
   updateCartUI();
 }
 
@@ -315,23 +288,6 @@ document.getElementById('signInForm').addEventListener('submit', (e) => {
   showToast(`Welcome back to FF, ${email.split('@')[0]}`);
 });
 
-document.querySelectorAll('[data-category]').forEach(btn => {
-  btn.addEventListener('click', () => setCategory(btn.dataset.category));
-});
-
-document.getElementById('collectionHeaderBtn').addEventListener('click', () => {
-  document.getElementById('collectionSection').scrollIntoView({ behavior: 'smooth' });
-});
-
-document.getElementById('heroCollectionBtn').addEventListener('click', () => {
-  setCategory('all');
-  document.getElementById('collectionSection').scrollIntoView({ behavior: 'smooth' });
-});
-
-document.getElementById('heroSuitsBtn').addEventListener('click', () => {
-  setCategory('sweatsuits');
-});
-
 document.getElementById('checkoutBtn').addEventListener('click', () => {
   if (cart.length === 0) {
     showToast('Add a piece to your bag first.');
@@ -349,4 +305,4 @@ function showToast(message) {
 }
 
 renderProducts();
-updateCartUI();
+updateCartUI(); 
