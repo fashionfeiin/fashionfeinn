@@ -1,1 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FF — Fashion Feinn | Heavyweight Fleece & Streetwear</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
 
+  <!-- Top Announcement Bar -->
+  <div class="announcement-bar">
+    FF — FASHION FEINN • HEAVYWEIGHT 500GSM FLEECE COLLECTION • COMPLIMENTARY SHIPPING OVER $150
+  </div>
+
+  <!-- Navigation Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button id="menuOpenBtn" class="hamburger-btn" aria-label="Open Navigation Menu">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+      </button>
+      <button id="collectionHeaderBtn" class="nav-link-btn">Collection</button>
+    </div>
+
+    <a href="#home" class="brand-logo" data-filter="all">
+      <span class="brand-monogram">FF</span>
+      <span class="brand-subtitle">FASHION FEINN</span>
+    </a>
+
+    <div class="header-right">
+      <button id="signInBtn" class="signin-btn">Sign In</button>
+      <button id="cartOpenBtn" class="bag-btn">
+        Bag (<span id="bagCount">0</span>)
+      </button>
+    </div>
+  </header>
+
+  <!-- Slide-out Hamburger Menu -->
+  <div id="menuBackdrop" class="drawer-backdrop"></div>
+  <aside id="sideNav" class="side-drawer" aria-label="Primary Menu">
+    <div class="drawer-header">
+      <span class="drawer-brand">FF — FASHION FEINN</span>
+      <button id="menuCloseBtn" class="close-btn" aria-label="Close Menu">&times;</button>
+    </div>
+    <nav class="drawer-nav">
+      <button class="drawer-item active" data-category="all">Home</button>
+      <button class="drawer-item" data-category="sweatsuits">Sweatsuits</button>
+      <button class="drawer-item" data-category="sweatpants">Sweatpants</button>
+      <button class="drawer-item" data-category="sweaters">Sweaters</button>
+    </nav>
+    <div class="drawer-footer">
+      <p class="drawer-note">Crafted in signature washed earth & monochrome tones.</p>
+      <button id="drawerSignInBtn" class="btn-espresso full-width">Member Sign In</button>
+    </div>
+  </aside>
+
+  <!-- Hero Section -->
+  <main id="home">
+    <section class="hero-section">
+      <div class="hero-content">
+        <span class="hero-kicker">ESSENTIAL LUXURY FLEECE</span>
+        <h1>Refined Streetwear,<br>Built in Heavyweight Comfort.</h1>
+        <p>Discover the signature <strong>FF — Fashion Feinn</strong> archive. Sun-faded pigment dyes, flared raw-hem silhouettes, and tonal script embroidery.</p>
+        <div class="hero-actions">
+          <button id="heroCollectionBtn" class="btn-espresso">Explore Collection</button>
+          <button id="heroSuitsBtn" class="btn-outline-brown">Shop FF Suits</button>
+        </div>
+      </div>
+      <div class="hero-palette-card">
+        <div class="palette-badge">DROP 01 • ARCHIVE</div>
+        <div class="palette-swatches">
+          <div class="swatch-item">
+            <span class="swatch-circle" style="background:#FAF8F5; border:1px solid #D9CFC4;"></span>
+            <span>Alabaster White</span>
+          </div>
+          <div class="swatch-item">
+            <span class="swatch-circle" style="background:#3B281E;"></span>
+            <span>Espresso Brown</span>
+          </div>
+          <div class="swatch-item">
+            <span class="swatch-circle" style="background:#C96A85;"></span>
+            <span>Washed Rose</span>
+          </div>
+          <div class="swatch-item">
+            <span class="swatch-circle" style="background:#46634D;"></span>
+            <span>Vintage Pine</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Collection Section -->
+    <section id="collectionSection" class="collection-section">
+      <div class="section-header">
+        <div>
+          <span class="section-label">CURATED CATALOG</span>
+          <h2 id="collectionHeading">FF Heavyweight Fleece Collection</h2>
+        </div>
+        <div class="filter-pills" id="filterPills">
+          <button class="pill active" data-category="all">All Pieces</button>
+          <button class="pill" data-category="sweatsuits">Sweatsuits</button>
+          <button class="pill" data-category="sweatpants">Sweatpants</button>
+          <button class="pill" data-category="sweaters">Sweaters</button>
+        </div>
+      </div>
+
+      <!-- Product Grid -->
+      <div id="productGrid" class="product-grid"></div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <div class="footer-logo">FF — Fashion Feinn</div>
+        <p class="footer-copy">Elevated heavyweight fleece in crisp white & rich espresso tones.</p>
+      </div>
+      <div class="footer-links">
+        <button data-category="all" class="footer-nav-link">Home</button>
+        <button data-category="sweatsuits" class="footer-nav-link">Sweatsuits</button>
+        <button data-category="sweatpants" class="footer-nav-link">Sweatpants</button>
+        <button data-category="sweaters" class="footer-nav-link">Sweaters</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Sign In Modal -->
+  <div id="signInModal" class="modal-overlay" aria-hidden="true">
+    <div class="modal-card">
+      <button id="closeSignInModal" class="close-btn modal-close">&times;</button>
+      <span class="section-label">FF MEMBERS CLUB</span>
+      <h3>Sign In to Fashion Feinn</h3>
+      <p class="modal-sub">Access early drops, saved sizes, and order tracking.</p>
+      <form id="signInForm" class="signin-form">
+        <label>
+          <span>Email Address</span>
+          <input type="email" id="userEmail" placeholder="you@fashionfeinn.com" required />
+        </label>
+        <label>
+          <span>Password</span>
+          <input type="password" id="userPassword" placeholder="••••••••" required />
+        </label>
+        <button type="submit" class="btn-espresso full-width">Sign In</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Shopping Bag Drawer -->
+  <aside id="cartDrawer" class="cart-drawer" aria-label="Shopping Bag">
+    <div class="drawer-header">
+      <span class="drawer-brand">Your FF Bag</span>
+      <button id="cartCloseBtn" class="close-btn">&times;</button>
+    </div>
+    <div id="cartItems" class="cart-items"></div>
+    <div class="cart-footer">
+      <div class="cart-subtotal">
+        <span>Subtotal</span>
+        <strong id="cartSubtotal">$0</strong>
+      </div>
+      <button id="checkoutBtn" class="btn-espresso full-width">Proceed to Checkout</button>
+    </div>
+  </aside>
+
+  <!-- Notification Toast -->
+  <div id="toast" class="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
